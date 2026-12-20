@@ -184,3 +184,12 @@ h1{position:static;width:auto;height:auto;overflow:visible;clip-path:none;font-s
 .desc{display:block;margin:8px 0 18px}
 header{padding-top:calc(24px + var(--top))}
 }
+
+/* Mis datos: solo desplazamiento vertical. En iPhone el campo de fecha tiene un ancho
+   propio que se salía del panel; sin la apariencia nativa respeta su columna. */
+dialog{overflow-x:hidden;overscroll-behavior:contain}
+dialog,dialog *{touch-action:pan-y}
+dialog form,dialog .two,dialog label{max-width:100%}
+dialog input,dialog select{max-width:100%;min-width:0}
+dialog input[type=date]{-webkit-appearance:none;appearance:none;display:block;height:44px;text-align:left}
+dialog input[type=date]::-webkit-date-and-time-value{text-align:left;margin:0}
