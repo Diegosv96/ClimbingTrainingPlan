@@ -55,7 +55,7 @@ const later=()=>{S.base={...S.base,x:Math.ceil(weeks(S.base.d,cur)+1+4-STEPS[S.p
 addEventListener('click',e=>{const k=e.target.closest('[data-g]')?.dataset.g;if(k)({sent,unsent,later})[k]()});
 const estimate=(p,o)=>{const a=G.indexOf(p),b=G.indexOf(o);if(a<0||b<0)return'';
   if(b<a)return`<strong>${o} está por debajo de tu proyecto actual.</strong> Elige un objetivo igual o más alto.`;
-  const w=cost(p,o),n=Math.ceil(w/8);let h=`<strong>De ${p} a ${o}: unas ${n*8} semanas</strong> (${n} ${n>1?'bloques':'bloque'} de 8). Según la persona, entre ${span(w*.7)} y ${span(w*1.5)}.`;
+  const w=cost(p,o),n=Math.ceil(w/8);let h=`<strong>De ${p} a ${o}: unas ${n*8} semanas</strong>. Según la persona, entre ${span(w*.7)} y ${span(w*1.5)}.`;
   if(w>104){let k=a;while(k<b&&cost(p,G[k+1])<=52)k++;h+=` Es un objetivo a largo plazo: en un año, ${k>a?G[k]:'consolidar '+p} es más realista.`}
   if(b>=G.indexOf('7c'))h+=' A partir de 7c, tres días por semana suelen quedarse cortos.';
   if(a<G.indexOf('6a'))h+=' En tu grado actual, escalar más te dará más que los hangs: hazlos muy suaves o cámbialos por bloque fácil.';
