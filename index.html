@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Plan de escalada</title>
+<meta name="claude:search" content="Plan semanal interactivo de entrenamiento de escalada en bloques de 8 semanas, adaptable a cada persona. Se cambia de día con una barra de presas de colores, se marcan ejercicios, se introducen objetivo, peso, lastres y fecha, se cronometra el descanso y se guarda el progreso. Incluye guías desplegables. También: rutina de rocódromo, climbing training tracker.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#08262c);--ink:light-dark(#0b2a30,#e9f7f8);--soft:light-dark(#4a6569,#a5c4c8);--wall:light-dark(#0a7283,#0a4f5c);--field:light-dark(#e3f5f6,#0e3841);--line:light-dark(#bcdde0,#24535d);--hot:light-dark(#c93a08,#ff8a5c);--btn:light-dark(#0a7283,#7fdbe6);--btnink:light-dark(#fff,#08262c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:112px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 Rubik,system-ui,sans-serif;overflow-x:clip;padding-bottom:84px}
+h1,h2,h3,p{margin:0}h1,h2{line-height:1.08;font-weight:700;text-wrap:balance}h2{font-size:28px}
+.in{max-width:1120px;margin:auto;padding-inline:max(16px,4vw)}
+button,input,select{font:500 16px Rubik,system-ui,sans-serif;min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);padding:8px 14px}
+button{cursor:pointer}button.go{background:var(--btn);color:var(--btnink);border-color:transparent}
+:focus-visible{outline:3px solid #ffb000;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--wall);color:#fff;padding-block:28px 18px}
+h1{font-size:clamp(32px,6vw,48px)}
+header p{margin-top:8px;max-width:60ch}
+header a{display:inline-block;color:#fff;padding-block:8px}
+#now{font-weight:500;color:#ffd84d}
+nav{position:sticky;top:0;z-index:3;background:#0d8799 radial-gradient(#075766 1.6px,transparent 2px) 0 0/28px 28px;border-bottom:6px solid #075766}
+nav .in{position:relative;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));padding-block:6px}
+nav svg.rope{position:absolute;left:0;top:6px;width:100%;height:56px;pointer-events:none}
+nav button{position:relative;display:grid;justify-items:center;gap:2px;background:none;border:0;border-radius:12px;color:#fff;padding:4px 0 6px;font-size:15px}
+nav button svg{width:48px;height:48px;overflow:visible}
+nav button span{padding:1px 8px;border-radius:20px;background:#075766}
+nav button[aria-selected=true] span{background:#fff;color:#075766}
+nav button[aria-selected=true] svg{transform:scale(1.18)}
+nav .now::after{content:"Hoy";position:absolute;top:0;right:4px;font-size:13px;line-height:1.4;padding:0 6px;border-radius:20px;background:#ffd84d;color:#23200a}
+nav .long{display:none}
+@media(min-width:800px){nav .long{display:inline}nav .short{display:none}}
+</style>
+<header><div class="in">
+<h1>Plan de escalada</h1>
+<p>Tres sesiones de rocódromo entre semana y roca el sábado, en bloques de 8 semanas.</p>
+<p id="now"></p>
+<p><a href="#datos">Cambiar tus datos</a></p>
+</div></header>
+<nav aria-label="Días de la semana"><div class="in" id="tabs" role="tablist"></div></nav>
+
+<style>
+main{display:grid;gap:40px;padding-block:28px 48px}
+@media(min-width:900px){main{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);align-items:start}}
+.day{min-height:300px}.day[hidden]{display:none}
+.day h2{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;margin-bottom:12px}
+.day h2 b{font-weight:inherit}.day h2 small{font-size:16px;font-weight:400;color:var(--soft)}
+.head{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:40px 0 8px}.head h2{flex:1 0 100%}
+details{border-bottom:1.5px solid var(--line)}
+summary{display:flex;align-items:center;gap:12px;min-height:58px;padding:8px 0;cursor:pointer;list-style:none;font-size:18px;font-weight:500;line-height:1.3}
+summary::-webkit-details-marker{display:none}
+summary i{flex:none;width:20px;height:18px;border-radius:60% 40% 55% 45%/50% 60% 40% 50%;background:var(--c)}
+summary b{font-weight:500;flex:1}
+summary small{font-size:14px;font-weight:400;color:var(--soft);white-space:nowrap}
+summary::after{content:"";flex:none;width:9px;height:9px;border:solid var(--soft);border-width:0 2px 2px 0;transform:rotate(45deg);margin:0 6px 4px}
+details[open]>summary::after{transform:rotate(225deg);margin-bottom:-4px}
+.body{display:grid;gap:12px}details .body{padding:2px 0 22px 32px}
+.body h3{font-size:17px;margin-top:8px}
+.body ul,.body ol{margin:0;padding-left:20px;display:grid;gap:8px}
+.body a{color:inherit}
+.ex{list-style:none;padding:0!important;gap:0!important}
+.ex li{border-bottom:1.5px solid var(--line)}
+.ex label{display:flex;gap:12px;align-items:flex-start;padding:12px 0;cursor:pointer}
+.ex input{flex:none;width:24px;height:24px;min-height:0;margin:0;accent-color:var(--btn)}
+.ex input:checked+span{color:var(--soft);text-decoration:line-through}
+.cue{background:var(--field);padding:12px 14px;border-radius:10px}
+@media(max-width:500px){details .body{padding-left:0}}
+</style>
+<main class="in">
+<div id="plan">
+<section class="day" id="lunes" role="tabpanel" aria-labelledby="t-lunes"><h2><b>Lunes: dedos y panel</b><small>1 h 25</small></h2><div class="body">
+<ul class="ex"><li><a href="#calentamiento">Calentar</a>: 20 min</li><li>Hangs: 5 × 10 s, 3 min de descanso. 4 dedos, semiarqueo, regleta de 20 mm, margen de 2–3 s<span data-v="lun"></span></li><li>Descansar 5 min antes del panel</li><li>Kilter o panel similar a 40°: 2 proyectos fijos + 1 bloque nuevo, 3–4 pegues por bloque, 3–4 min de descanso</li></ul>
+<p class="cue"><strong>Consigna:</strong> el pie aprieta hasta el final.</p></div></section>
+
+<section class="day" id="martes" role="tabpanel" aria-labelledby="t-martes"><h2><b>Martes: descanso</b></h2><div class="body"><p>Sin escalar ni hacer hangs.</p></div></section>
+
+<section class="day" id="miercoles" role="tabpanel" aria-labelledby="t-miercoles"><h2><b>Miércoles: densidad y gimnasio</b><small>1 h 20</small></h2><div class="body">
+<ul class="ex"><li><a href="#calentamiento">Calentar</a>: 20 min</li><li>Hangs suaves: 3 × 10 s, con un 10 % menos de carga total que el lunes<span data-v="mie"></span></li><li>Densidad: 4 rondas de 20–25 pasos, 3 min de descanso</li><li>Dominadas: 3 × 5<span data-v="dom"></span></li><li>Fondos: 3 × 8<span data-v="fon"></span></li><li>Elevaciones de piernas colgado: 3 × 10</li><li>Face pulls: 2 × 12<span data-v="face"></span></li><li><a href="#flexibilidad">Flexibilidad</a>: 8–10 min</li></ul>
+<p class="cue"><strong>Consigna:</strong> mismo circuito 2–3 semanas, acabando con margen para 3–5 pasos.</p></div></section>
+
+<section class="day" id="jueves" role="tabpanel" aria-labelledby="t-jueves"><h2><b>Jueves: técnica</b><small>1 h 15</small></h2><div class="body">
+<ul class="ex"><li><a href="#calentamiento">Calentar</a>: 15 min</li><li>5–6 vías verticales distintas, 1 pegue cada una. Si hay cola: bloques verticales fáciles</li><li>Caídas de práctica: 2–4, 5–10 min (ver <a href="#cabeza">Cabeza</a>)</li><li><a href="#flexibilidad">Flexibilidad</a>: 8–10 min</li></ul>
+<p class="cue"><strong>Consigna:</strong> leer la vía antes, solo un intento, pies silenciosos, sin apretar.</p></div></section>
+
+<section class="day" id="viernes" role="tabpanel" aria-labelledby="t-viernes"><h2><b>Viernes: descanso</b></h2><div class="body"><p>Sin escalar ni hacer hangs.</p></div></section>
+
+<section class="day" id="sabado" role="tabpanel" aria-labelledby="t-sabado"><h2><b>Sábado: roca</b></h2><div class="body">
+<ul><li><strong>Deportiva:</strong> proyecto<span data-v="proy"></span>, 3–4 pegues, 20–30 min de descanso. El primer día, chapa a chapa</li><li><strong>Largos:</strong> grado cómodo, volumen y maniobras</li><li><strong>Sin roca:</strong> proyecto en vía en el roco, 3 pegues, 10 min de descanso</li></ul>
+<p class="cue"><strong>Objetivo:</strong> 2 salidas al mes, al menos 1 de deportiva.</p></div></section>
+
+<section class="day" id="domingo" role="tabpanel" aria-labelledby="t-domingo"><h2><b>Domingo: descanso o escalada fácil</b></h2><div class="body">
+<p>Si el domingo escalas fuerte, la semana siguiente queda así:</p>
+<ul><li>Lunes: descanso</li><li>Martes: la sesión del lunes</li><li>Miércoles: descanso</li><li>Jueves: técnica, como siempre</li></ul></div></section>
+
+<div class="head"><h2>Guías</h2><button id="open">Abrir todo</button><button id="close">Cerrar todo</button><button id="copy">Copiar plan</button></div>
+
+<details id="calentamiento" style="--c:#e8413c"><summary><i></i><b>Calentamiento</b><small>20 min</small></summary><div class="body">
+<ol><li><strong>Entrar en calor (3 min):</strong> cinta, bici, remo o comba, suave</li><li><strong>Movilidad (4 min):</strong> círculos de hombros y muñecas, cadera, y 2 × 8 dominadas escapulares</li><li><strong>Bloques (7 min):</strong> 4–5, de muy fácil a medio</li><li><strong>Dedos (6 min):</strong> regleta de 20 mm con los pies apoyados, 3 × 10 s al 30, 50 y 70 % de esfuerzo</li></ol>
+<p>El lunes, añadir 5 s al 85 %. El jueves, llegar solo al 50 %.</p></div></details>
+
+<details id="flexibilidad" style="--c:#39a9e0"><summary><i></i><b>Flexibilidad</b><small>8–10 min</small></summary><div class="body">
+<p>Miércoles y jueves, al acabar de entrenar.</p>
+<ol><li><strong>Rana:</strong> 2 × 45 s</li><li><strong>Isquios:</strong> 2 × 45 s por pierna</li><li><strong>Paloma o figura de 4:</strong> 2 × 45 s por lado</li><li><strong>Rodilla al pecho sin manos:</strong> 2 × 8 por pierna, aguantando 3 s arriba</li></ol>
+<ul><li>Tensión suave, nunca dolor</li><li>Sin estiramientos largos antes de los hangs o el panel</li><li>Si vas justo de tiempo, hazla en casa otro día</li></ul></div></details>
+
+<details id="tecnica" style="--c:#f2b705"><summary><i></i><b>Técnica</b></summary><div class="body">
+<p>Una sola consigna por sesión.</p>
+<h3>Siempre</h3>
+<ul><li><strong>Pies silenciosos:</strong> mira el pie hasta que esté colocado y no lo recoloques.</li><li><strong>Manos velcro:</strong> coge la presa una vez, sin reajustar, y aprieta solo lo necesario.</li><li><strong>Brazos estirados:</strong> al reposar y colocarte, con los hombros activos. Dobla solo para tirar o bloquear.</li><li><strong>Usar pulgares:</strong> en pinzas, volúmenes y cantos que lo permitan. En los hangs, sin pulgar.</li></ul>
+<h3>Vertical</h3>
+<ul><li><strong>Subir pies y sentarse en el pie:</strong> lleva el peso sobre el pie alto y empuja con la pierna.</li><li><strong>Rodilla por fuera:</strong> abre la cadera para pegarla a la pared.</li><li><strong>Placa tumbada:</strong> separa un poco la cadera para cargar los pies.</li></ul>
+<h3>Desplome</h3>
+<ul><li><strong>Punta en garra:</strong> tira de la presa hacia ti con el pie hasta controlar el agarre siguiente.</li><li><strong>Cadera a la pared:</strong> cuanto más cerca, menos peso en los brazos.</li><li><strong>De frente, ombligo a la pared. De lado, cadera a la pared:</strong> elige según el movimiento.</li><li><strong>Mover la cadera:</strong> inicia el movimiento desde la cadera y las piernas, no desde los brazos.</li><li><strong>Rodilla hacia dentro:</strong> gira la cadera para llegar lejos con control. No fuerces si molesta la rodilla.</li><li><strong>Dinámico:</strong> coge impulso con cadera y piernas cuando no llegues en estático.</li><li><strong>Dos pies o bandera:</strong> dos pies si los apoyos te dejan llegar bien. Si el cuerpo gira como una puerta, un pie y la otra pierna en bandera, siempre activa.</li></ul></div></details>
+
+<details id="cabeza" style="--c:#c44fd0"><summary><i></i><b>Cabeza: miedo y apretar menos</b></summary><div class="body">
+<p>El objetivo no es dejar de tener miedo, sino seguir escalando bien con él.</p>
+<h3>Antes de salir</h3>
+<ol><li><strong>Comprueba:</strong> nudo, arnés, asegurador y cuerda.</li><li><strong>Distingue el miedo:</strong> ¿la caída es peligrosa (suelo, repisa, chapa lejana) o solo incómoda? Si es peligrosa, hazle caso. Si es limpia, sigue el plan.</li><li><strong>Lee la vía:</strong> localiza chapas, reposos y el paso duro.</li><li><strong>Elige una frase corta y creíble:</strong> «respira y pies» o «solo el siguiente paso».</li></ol>
+<h3>Cuando aparece el miedo</h3>
+<ol><li><strong>Date cuenta:</strong> respiración corta, manos apretadas, prisa.</li><li><strong>Suelta el aire despacio:</strong> 2–3 respiraciones lentas en el mejor agarre que tengas.</li><li><strong>Afloja:</strong> cara, hombros y dedos. Baja los talones si te tiemblan las piernas.</li><li><strong>Mira los pies</strong> y coloca uno bien.</li><li><strong>Decide:</strong> escalar hasta el siguiente agarre bueno, destrepar o pedir bloqueo con calma. Evita quedarte dudando en un agarre malo.</li></ol>
+<h3>Para no apretar de más</h3>
+<ul><li><strong>Aprieta del 1 al 10:</strong> en una vía fácil, agarra a 8 y baja hasta notar que casi te sueltas. Quédate justo por encima.</li><li><strong>Respira en cada chapa:</strong> chapa, suelta el aire y sigue.</li><li><strong>Sacude en los reposos:</strong> brazo estirado, 2–3 respiraciones por mano.</li><li><strong>Chapa desde una posición estable:</strong> mejor con la chapa cerca de la cintura o el pecho que estirándote al máximo.</li></ul>
+<h3>Práctica de caídas</h3>
+<p>Jueves, 5–10 min, 2–4 caídas al final de la sesión. Solo en vía desplomada y sin repisas, con varias chapas puestas y un asegurador que sepa dar una caída suave y esté avisado.</p>
+<ol><li>Caídas cortas en top rope</li><li>De primero, con la chapa a la altura de la cintura</li><li>Con la chapa en las rodillas</li><li>Con la chapa en los pies</li><li>Caer intentando un movimiento, sin avisarte a ti mismo</li></ol>
+<ul><li><strong>Intensidad:</strong> miedo de 3–4 sobre 10. Sube de paso cuando el actual te resulte cómodo en 2 sesiones.</li><li><strong>Al caer:</strong> suelta el aire, no agarres la cuerda, brazos y piernas semiflexionados y pies por delante.</li><li><strong>Para o baja un paso</strong> si te tensas, agarras la cuerda o no puedes respirar despacio.</li></ul>
+<h3>Después de cada vía</h3>
+<p>Apunta una respuesta: ¿me paró la fuerza, la técnica o la cabeza?</p></div></details>
+
+<details id="progresion" style="--c:#2fb457"><summary><i></i><b>Progresión</b><small>8 semanas</small></summary><div class="body">
+<ul><li><strong>Semanas 1–3:</strong> +1–2 kg en hangs si los 5 salen limpios</li><li><strong>Semana 4:</strong> mitad de volumen, sin proyectos</li><li><strong>Semanas 5–7:</strong> seguir subiendo</li><li><strong>Semana 8:</strong> mitad de series, sin proyectos. El jueves, en vez de la sesión normal, test: el máximo peso que aguantas 10 s con 2–3 s de margen, comparado con la semana 1</li><li><strong>Proyectos de panel:</strong> repetir hasta encadenar, 2–3 semanas como máximo</li><li><strong>Densidad:</strong> pasar a 5 rondas, luego a 2 min de descanso, luego a un circuito más duro</li><li><strong>Gimnasio:</strong> +2,5 kg la semana siguiente si completas todas las series y en la última podrías hacer 2 o más repeticiones extra</li></ul></div></details>
+
+<details id="reglas" style="--c:#e8413c"><summary><i></i><b>Reglas</b></summary><div class="body">
+<ul><li><strong>Nivel:</strong> es un plan para quien ya escala con regularidad. Si estás empezando, cambia los hangs y el panel por bloque fácil</li><li><strong>Semana con solo 2 días:</strong> lunes igual. Miércoles sin gimnasio y con 3 vías de técnica después de calentar</li><li><strong>Menos de 6 h de sueño:</strong> sin hangs fuertes ni proyectos de panel</li><li><strong>Dolor agudo o en un solo dedo:</strong> parar la sesión</li><li><strong>Hora límite:</strong> acaba a tiempo para dormir bien. Si entrenas de noche, acorta la sesión antes que el sueño</li></ul></div></details>
+</div>
+
+<style>
+aside{background:var(--field);border-radius:16px;padding:22px 18px;display:grid;gap:16px}
+aside .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+aside h3{font-size:18px;margin-top:8px}aside .two>button{align-self:end}
+aside label{display:grid;gap:4px;font-size:15px;align-content:end}
+aside input,aside select{width:100%}
+#res{font-size:17px}#res strong{font-size:30px;line-height:1.15;display:block;color:var(--hot)}
+#log{display:grid;gap:8px}
+#log div{display:grid;grid-template-columns:62px minmax(0,1fr) 66px 44px;gap:8px;align-items:center;font-size:15px}
+#log s{display:block;height:16px;border-radius:8px;background:var(--btn)}
+#log button{min-height:44px;padding:0;background:none;border:0;color:var(--soft);font-size:14px}
+.note{font-size:14px;color:var(--soft)}
+</style>
+<aside id="datos">
+<h2>Tus datos</h2>
+<div class="two">
+<label>Objetivo<input id="obj" type="text" maxlength="12" autocomplete="off" placeholder="p. ej. 7a"></label>
+<label>Proyecto en roca<input id="proy" type="text" maxlength="12" autocomplete="off" placeholder="p. ej. 6c"></label>
+<label>Tu peso (kg)<input id="peso" type="number" inputmode="decimal" step="0.5" min="30" max="200"></label>
+<label>Lastre hangs, lunes (kg)<input id="lastre" type="number" inputmode="decimal" step="0.5" min="-100" max="150"></label>
+<label>Lastre dominadas (kg)<input id="dom" type="number" inputmode="decimal" step="0.5" min="-100" max="150"></label>
+<label>Lastre fondos (kg)<input id="fon" type="number" inputmode="decimal" step="0.5" min="-100" max="150"></label>
+<label>Peso face pulls (kg)<input id="face" type="number" inputmode="decimal" step="0.5" min="0" max="150"></label>
+<label>Inicio del bloque<input id="ini" type="date"></label>
+</div>
+<p class="note">Todo es opcional. Si te ayudas con polea, escribe el lastre en negativo.</p>
+<p id="res" aria-live="polite"></p>
+<h3>Progreso de los hangs</h3>
+<div class="two">
+<label>Semana<select id="sem"></select></label>
+<button class="go" id="save">Guardar lunes</button>
+</div>
+<div id="log"></div>
+<button id="reset">Empezar un bloque nuevo</button>
+<p class="note">Se guarda solo en este navegador. Los ejercicios marcados se borran cada lunes.</p>
+</aside>
+</main>
+
+<style>
+#timer{position:fixed;inset:auto 0 0;z-index:4;background:var(--wall);color:#fff;padding-bottom:env(safe-area-inset-bottom,0px)}
+#timer .in{display:flex;gap:8px;align-items:center;padding-block:10px}
+#timer output{font-size:28px;font-weight:700;font-variant-numeric:tabular-nums;min-width:82px}
+#timer button{background:transparent;color:#fff;border-color:#ffffff80;padding-inline:12px;white-space:nowrap}
+#timer.fin{background:#ffd84d;color:#23200a}#timer.fin button{color:#23200a;border-color:#23200a80}
+#timer span{margin-right:auto}
+@media(max-width:520px){#timer button{flex:none;padding-inline:9px;font-size:15px}#timer span{display:none}#timer output{margin-right:auto}}
+@media(max-width:370px){#timer .in{gap:5px}#timer output{font-size:22px;min-width:52px}#timer button{padding-inline:7px}}
+</style>
+<div id="timer" role="group" aria-label="Cronómetro de descanso"><div class="in">
+<output id="clock">0:00</output><span>Descanso</span>
+<button data-m="2">2 min</button><button data-m="3">3 min</button><button data-m="5">5 min</button><button id="stop">Parar</button>
+</div></div>
+
+<script>
+{
+const $=i=>document.getElementById(i),all=q=>[...document.querySelectorAll(q)];
+const get=(k,d)=>{try{return JSON.parse(localStorage.getItem('escalada-'+k))??d}catch{return d}};
+const set=(k,v)=>{try{localStorage.setItem('escalada-'+k,JSON.stringify(v))}catch{}};
+const pad=n=>String(n).padStart(2,'0'),iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const num=(n,s)=>(s&&n>0?'+':n<0?'−':'')+Math.abs(n).toLocaleString('es-ES',{maximumFractionDigits:1});
+const monday=d=>new Date(d.getFullYear(),d.getMonth(),d.getDate()-(d.getDay()+6)%7);
+const now=new Date(),today=(now.getDay()+6)%7;
+
+// Navegación por días: cada pestaña es una presa
+const D=[['lunes','Lunes','Lun','#2fb457'],['martes','Martes','Mar','#b9cbce'],['miercoles','Miércoles','Mié','#ffd000'],['jueves','Jueves','Jue','#e07bea'],['viernes','Viernes','Vie','#b9cbce'],['sabado','Sábado','Sáb','#ff7a3d'],['domingo','Domingo','Dom','#b9cbce']];
+const hold='M-19 2C-20-12-6-17 6-14S21-4 18 6 4 16-6 14-18 12-19 2Z';
+$('tabs').innerHTML='<svg class="rope" viewBox="0 0 700 56" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40Q50 12 100 30T200 30 300 30 400 30 500 30 600 30 700 20" fill="none" stroke="#fff" stroke-width="3" vector-effect="non-scaling-stroke"/></svg>'+D.map(([id,l,c,k],i)=>`<button role="tab" id="t-${id}" aria-controls="${id}" aria-label="${l}${i===today?', hoy':''}"${i===today?' class="now"':''}><svg viewBox="-24 -24 48 48" aria-hidden="true"><g transform="rotate(${i*47})"><path d="${hold}" fill="#064a57" transform="translate(2 3)"/><path d="${hold}" fill="${k}"/><circle r="3.4" fill="#064a57"/></g></svg><span><b class="long">${l}</b><b class="short">${c}</b></span></button>`).join('');
+let cur;
+const pick=i=>{cur=i;D.forEach(([id],j)=>{const b=$('t-'+id);b.setAttribute('aria-selected',j===i);b.tabIndex=j===i?0:-1;$(id).hidden=j!==i})};
+const top=()=>{const y=document.querySelector('header').offsetHeight;if(scrollY>y)scrollTo(0,y)};
+$('tabs').onclick=e=>{const b=e.target.closest('button');if(b){pick(D.findIndex(d=>'t-'+d[0]===b.id));top()}};
+$('tabs').onkeydown=e=>{const m={ArrowRight:(cur+1)%7,ArrowLeft:(cur+6)%7,Home:0,End:6}[e.key];if(m!=null){e.preventDefault();pick(m);$('t-'+D[m][0]).focus()}};
+const go=id=>{const i=D.findIndex(d=>d[0]===id),d=$(id);if(i>=0){pick(i);top()}else if(d?.tagName==='DETAILS'){d.open=true;d.scrollIntoView()}else d?.scrollIntoView()};
+pick(today);
+addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a){e.preventDefault();go(a.getAttribute('href').slice(1))}});
+addEventListener('hashchange',()=>go(location.hash.slice(1)));if(location.hash)go(location.hash.slice(1));
+$('open').onclick=()=>all('details').forEach(d=>d.open=true);
+$('close').onclick=()=>all('details').forEach(d=>d.open=false);
+
+// Copiar todo como texto plano
+const text=()=>'Plan de escalada\n\n'+all('.day,details').map(d=>{const sm=d.querySelector('small');return[d.querySelector('b').textContent+(sm?' ('+(sm.dataset.t||sm.textContent)+')':''),...[...d.querySelectorAll('.body h3,.body p,.body li')].map(e=>e.tagName==='LI'?(e.parentNode.tagName==='OL'?[...e.parentNode.children].indexOf(e)+1+'. ':'• ')+e.textContent:(e.tagName==='H3'?'\n':'')+e.textContent)].join('\n')}).join('\n\n');
+$('copy').onclick=async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText(text());b.textContent='Copiado'}catch{b.textContent='No se pudo copiar'}setTimeout(()=>b.textContent='Copiar plan',2000)};
+
+// Ejercicios marcados, por semana natural
+const wk=iso(monday(now));let T=get('marcas',{});if(T.wk!==wk)T={wk,on:{}};
+all('.ex').forEach(u=>{const d=u.closest('.day'),sm=d.querySelector('small'),base=sm.dataset.t=sm.textContent;
+const count=()=>{const n=u.querySelectorAll(':checked').length;sm.textContent=base+(n?' · '+n+' de '+u.children.length+' hechos':'')};
+[...u.children].forEach((li,i)=>{const id=d.id+'-'+i,l=document.createElement('label'),c=document.createElement('input'),t=document.createElement('span');
+c.type='checkbox';c.id=id;c.checked=!!T.on[id];t.append(...li.childNodes);l.append(c,t);li.append(l);
+c.onchange=()=>{T.on[id]=c.checked;set('marcas',T);count()}});count()});
+
+// Datos de quien lo usa
+const F=['obj','proy','peso','lastre','dom','fon','face','ini'],old=get('hangs',null);
+const V=get('datos',{peso:old?.p,lastre:old?.l,ini:get('inicio','')});
+F.forEach(i=>$(i).value=V[i]??'');
+const val=i=>{const n=parseFloat($(i).value);return isFinite(n)?n:null};
+const load=()=>{const p=val('peso'),l=val('lastre');return p>0&&l!==null&&p+l>0?{p,l,t:p+l}:null};
+const extra=n=>n>0?num(n,1)+' kg de lastre':n<0?'quita '+num(-n)+' kg':'sin lastre';
+const W=['','apunta el peso de tus hangs','sube 1–2 kg si los 5 hangs salen limpios','sube 1–2 kg si los 5 hangs salen limpios','mitad de volumen, sin proyectos','sigue subiendo','sigue subiendo','sigue subiendo','descarga, y test el jueves'];
+$('sem').innerHTML=W.slice(1).map((_,i)=>`<option value="${i+1}">Semana ${i+1}</option>`).join('');
+let L=get('registro',{});
+const put=(k,v)=>all(`[data-v="${k}"]`).forEach(e=>e.textContent=v);
+const week=()=>{const v=$('ini').value;if(!v)return 0;const[a,m,d]=v.split('-').map(Number);return Math.round((monday(now)-monday(new Date(a,m-1,d)))/6048e5)+1};
+const paint=()=>{const x=load(),o=$('obj').value.trim(),p=$('proy').value.trim(),n=week();
+put('proy',p?' de '+p:' a tu límite');
+put('lun',x?'. Hoy: '+extra(x.l):'');
+const w=x&&Math.round((x.t*.9-x.p)*2)/2;
+put('mie',x?': '+extra(w)+(w<0?' con polea, o sin lastre 6–7 s':''):'');
+for(const k of['dom','fon']){const g=val(k);put(k,g===null?', con 2 repeticiones de margen':' ('+extra(g)+')')}
+const fp=val('face');put('face',fp===null?', con 2 repeticiones de margen':' ('+num(fp)+' kg)');
+$('res').innerHTML=x?`Lunes: ${num(x.t)} kg en total. El miércoles:<strong>${extra(w)}</strong>`:'Con tu peso y el lastre de los hangs calculo la carga del miércoles.';
+$('save').disabled=!x;
+const st=n<1&&$('ini').value?'El bloque aún no ha empezado':n>8?'Bloque de 8 semanas terminado':n?'Semana '+n+' de 8: '+W[n]:'';
+$('now').textContent=[o&&'Objetivo: '+o,st].filter(Boolean).join(' · ')||'Pon tu objetivo, tu peso y la fecha de inicio en Tus datos.'};
+const weekSel=()=>$('sem').value=Math.min(8,Math.max(1,week()));
+F.forEach(i=>$(i).oninput=()=>{set('datos',Object.fromEntries(F.map(k=>[k,$(k).value])));if(i==='ini')weekSel();paint()});
+const draw=()=>{const k=Object.keys(L).sort((a,b)=>a-b),mx=Math.max(...k.map(i=>L[i].t)),f=L[1]?.t;
+$('log').innerHTML=k.length?k.map(i=>`<div><span>Sem. ${+i}</span><s style="width:${L[i].t/mx*100}%"></s><span>${num(L[i].t)} kg</span><button data-d="${+i}" aria-label="Borrar semana ${+i}">Borrar</button></div>`).join('')+(f&&k.length>1?`<p>Cambio desde la semana 1: <strong>${num((L[k.at(-1)].t/f-1)*100,1)} %</strong></p>`:''):'<p class="note">Guarda la semana 1: sin ella, el test de la semana 8 no se puede comparar.</p>'};
+$('save').onclick=()=>{const x=load();if(x){L[$('sem').value]=x;set('registro',L);draw()}};
+$('log').onclick=e=>{const d=e.target.dataset.d;if(d){delete L[d];set('registro',L);draw()}};
+let ask;$('reset').onclick=e=>{const b=e.currentTarget;clearTimeout(ask);
+if(b.dataset.ok){delete b.dataset.ok;b.textContent='Empezar un bloque nuevo';L={};set('registro',L);$('ini').value=iso(monday(now));$('ini').oninput();draw()}
+else{b.dataset.ok=1;b.textContent='Se borrará el progreso. Toca otra vez';ask=setTimeout(()=>{delete b.dataset.ok;b.textContent='Empezar un bloque nuevo'},4000)}};
+weekSel();paint();draw();
+
+// Descanso
+let end=0,iv,ac;const tick=()=>{const r=Math.max(0,Math.ceil((end-Date.now())/1000));$('clock').textContent=Math.floor(r/60)+':'+pad(r%60);
+if(!r){clearInterval(iv);$('timer').classList.add('fin');$('clock').textContent='¡Ya!';navigator.vibrate?.(400);try{const o=ac.createOscillator(),g=ac.createGain();g.gain.value=.2;o.frequency.value=880;o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+.5)}catch{}}};
+const halt=()=>{clearInterval(iv);$('timer').classList.remove('fin');$('clock').textContent='0:00'};
+all('[data-m]').forEach(b=>b.onclick=()=>{halt();try{ac??=new AudioContext();ac.resume()}catch{}end=Date.now()+b.dataset.m*6e4;tick();iv=setInterval(tick,250)});
+$('stop').onclick=halt;
+}
+</script>
+</body>
+</html>
