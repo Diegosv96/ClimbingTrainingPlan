@@ -1,0 +1,89 @@
+:root{color-scheme:light dark;--bg:light-dark(#fff,#08262c);--ink:light-dark(#0b2a30,#e9f7f8);--soft:light-dark(#4a6569,#a5c4c8);--wall:light-dark(#0a7283,#0a4f5c);--field:light-dark(#e3f5f6,#0e3841);--line:light-dark(#bcdde0,#24535d);--hot:light-dark(#c93a08,#ff8a5c);--btn:light-dark(#0a7283,#7fdbe6);--btnink:light-dark(#fff,#08262c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:112px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 Rubik,system-ui,sans-serif;overflow-x:clip;padding-bottom:84px}
+h1,h2,h3,p{margin:0}h1,h2{line-height:1.08;font-weight:700;text-wrap:balance}h2{font-size:28px}
+.in{max-width:1120px;margin:auto;padding-inline:max(16px,4vw)}
+button,input,select{font:500 16px Rubik,system-ui,sans-serif;min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);padding:8px 14px}
+button{cursor:pointer}button.go{background:var(--btn);color:var(--btnink);border-color:transparent}
+:focus-visible{outline:3px solid #ffb000;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+header{background:var(--wall);color:#fff;padding-block:28px 18px}
+h1{font-size:clamp(32px,6vw,48px)}
+header p{margin-top:8px;max-width:60ch}
+#edit{display:inline-flex;gap:8px;align-items:center;margin-top:14px;background:#ffffff1f;border-color:#ffffff80;color:#fff}
+#edit svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+#now{font-weight:500;color:#ffd84d}
+nav{position:sticky;top:0;z-index:3;background:#0d8799 radial-gradient(#075766 1.6px,transparent 2px) 0 0/28px 28px;border-bottom:6px solid #075766}
+nav .in{position:relative;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));padding-block:6px}
+nav svg.rope{position:absolute;left:0;top:6px;width:100%;height:56px;pointer-events:none}
+nav button{position:relative;display:grid;justify-items:center;gap:2px;background:none;border:0;border-radius:12px;color:#fff;padding:4px 0 6px;font-size:15px}
+nav button svg{width:48px;height:48px;overflow:visible}
+nav button span{padding:1px 8px;border-radius:20px;background:#075766}
+nav button[aria-selected=true] span{background:#fff;color:#075766}
+nav button[aria-selected=true] svg{transform:scale(1.18)}
+nav .now::after{content:"Hoy";position:absolute;top:0;right:4px;font-size:13px;line-height:1.4;padding:0 6px;border-radius:20px;background:#ffd84d;color:#23200a}
+nav .long{display:none}
+@media(min-width:800px){nav .long{display:inline}nav .short{display:none}}
+
+main{display:grid;gap:40px;padding-block:28px 48px}
+main#main{max-width:820px}
+.day{min-height:300px}.day[hidden]{display:none}
+.day h2{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;margin-bottom:12px}
+.day h2 b{font-weight:inherit}.day h2 small{font-size:16px;font-weight:400;color:var(--soft)}
+.head{display:flex;justify-content:space-between;align-items:center;margin:40px 0 4px}
+#all{width:44px;padding:0;border:0;background:var(--field);color:var(--btn);display:grid;place-items:center}
+#all svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+#all .c,#all.on .o{display:none}#all.on .c{display:inline}
+details{border-bottom:1.5px solid var(--line)}
+summary{display:flex;align-items:center;gap:12px;min-height:58px;padding:8px 0;cursor:pointer;list-style:none;font-size:18px;font-weight:500;line-height:1.3}
+summary::-webkit-details-marker{display:none}
+summary i{flex:none;width:20px;height:18px;border-radius:60% 40% 55% 45%/50% 60% 40% 50%;background:var(--c)}
+summary b{font-weight:500;flex:1}
+summary small{font-size:14px;font-weight:400;color:var(--soft);white-space:nowrap}
+summary::after{content:"";flex:none;width:9px;height:9px;border:solid var(--soft);border-width:0 2px 2px 0;transform:rotate(45deg);margin:0 6px 4px}
+details[open]>summary::after{transform:rotate(225deg);margin-bottom:-4px}
+.body{display:grid;gap:12px}details .body{padding:2px 0 22px 32px}
+.body h3{font-size:17px;margin-top:8px}
+.body ul,.body ol{margin:0;padding-left:20px;display:grid;gap:8px}
+.body a{color:inherit}
+.ex{list-style:none;padding:0!important;gap:0!important}
+.ex li{border-bottom:1.5px solid var(--line)}
+.ex label{display:flex;gap:12px;align-items:flex-start;padding:12px 0;cursor:pointer}
+.ex input{flex:none;width:24px;height:24px;min-height:0;margin:0;accent-color:var(--btn)}
+.ex input:checked+span{color:var(--soft);text-decoration:line-through}
+.cue{background:var(--field);padding:12px 14px;border-radius:10px}
+@media(max-width:500px){details .body{padding-left:0}}
+
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 12px}
+.two>button{align-self:end}
+label:has(>select),dialog label{display:grid;gap:4px;font-size:15px;align-content:end}
+select,dialog input{width:100%}
+dialog{width:min(520px,100%);max-width:none;max-height:92%;margin:auto auto 0;border:0;border-radius:20px 20px 0 0;padding:0;background:var(--bg);color:var(--ink);overflow-y:auto}
+dialog::backdrop{background:#04191dbf}
+@media(min-width:600px){dialog{margin:auto;border-radius:20px}}
+dialog form{display:grid;gap:16px;padding:20px 16px calc(16px + env(safe-area-inset-bottom,0px))}
+dialog header{all:unset;display:flex;justify-content:space-between;align-items:center}
+#x{width:44px;padding:0;border:0;background:var(--field);font-size:24px;line-height:1}
+.note{font-size:14px;color:var(--soft)}
+
+#timer{position:fixed;inset:auto 0 0;z-index:4;background:var(--wall);color:#fff;padding-bottom:env(safe-area-inset-bottom,0px)}
+#timer .in{display:flex;gap:8px;align-items:center;padding-block:10px}
+#timer output{font-size:28px;font-weight:700;font-variant-numeric:tabular-nums;min-width:82px}
+#timer button{background:transparent;color:#fff;border-color:#ffffff80;padding-inline:12px;white-space:nowrap}
+#timer.fin{background:#ffd84d;color:#23200a}#timer.fin button{color:#23200a;border-color:#23200a80}
+#timer span{margin-right:auto}
+@media(max-width:520px){#timer button{flex:none;padding-inline:9px;font-size:15px}#timer span{display:none}#timer output{margin-right:auto}}
+@media(max-width:370px){#timer .in{gap:5px}#timer output{font-size:22px;min-width:52px}#timer button{padding-inline:7px}}
+
+/* Contador de los hangs y domingo */
+.step{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:0 0 14px 36px}
+.step button{width:48px;min-height:48px;padding:0;font-size:24px;line-height:1;color:var(--btn)}
+.step output{min-width:118px;text-align:center;font-weight:700;font-size:18px}
+.step small{flex:1 0 100%;font-size:14px;color:var(--soft)}
+#swap{display:grid;gap:10px;margin-bottom:24px}#swap[hidden]{display:none}#swap button{justify-self:start}
+#ayer{margin-bottom:24px}
+.help{font-size:15px;display:grid;gap:8px}.help ul{margin:0;padding-left:18px;display:grid;gap:4px}
+.plain input:checked+span{color:inherit;text-decoration:none;font-weight:500}
