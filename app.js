@@ -150,7 +150,11 @@ pick(new Date().getDay());render();
 const phone=matchMedia('(max-width:600px)'),body=document.body;
 const fold=on=>body.classList.toggle('up',on),folded=()=>body.classList.contains('up');
 history.scrollRestoration='manual';
-fold(F.some(k=>S[k])); // sin datos guardados se deja ver Mis datos
+fold(true); // siempre se abre con los días arriba
+// iPhone conserva la página al salir de la app: se pliega al irse, para encontrarla plegada al volver
+const tuck=()=>{if(!$('datos').open)fold(true)};
+document.addEventListener('visibilitychange',()=>{if(document.hidden)tuck()});
+addEventListener('pagehide',tuck);addEventListener('pageshow',tuck);
 body.offsetHeight;body.classList.add('ready'); // sin animación al abrir
 let touch=null;
 // dir: 1 = bajar por la página, -1 = subir
