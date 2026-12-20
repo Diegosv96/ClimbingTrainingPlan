@@ -118,8 +118,8 @@ const load=(k=view)=>{const w=wk(k).kg,l=value(w.lastre)??(k<cur?null:value(S.la
 const TXT=['','apunta el peso de tus hangs','sube 1–2 kg si los 5 hangs salen limpios','sube 1–2 kg si los 5 hangs salen limpios','mitad de volumen, sin proyectos','sigue subiendo','sigue subiendo','sigue subiendo','descarga, y test el jueves'];
 const first=()=>S.ini?sunday(S.ini):null;
 // El plan dura los bloques de 8 semanas que hagan falta para el objetivo
-const total=()=>{const f=first();if(!f)return 0;const p=path(),g=p?weeks(f,p.at(-1).at)+1:0;return Math.max(1,Math.ceil(Math.max(g,weeks(f,cur)+1)/8))*8};
-const range=()=>{const f=first(),k=Object.keys(W).concat(cur,f||[]).sort();return[k[0],f?plus(f,(total()-1)*7):plus(cur,49)]};
+const total=()=>{const f=first();if(!f)return 0;if(S.free)return Infinity;const p=path(),g=p?weeks(f,p.at(-1).at)+1:0;return Math.max(1,Math.ceil(Math.max(g,weeks(f,cur)+1)/8))*8};
+const range=()=>{const f=first(),k=Object.keys(W).concat(cur,f||[]).sort();return[k[0],S.free?'9999':f?plus(f,(total()-1)*7):plus(cur,49)]};
 const move=n=>{const[a,b]=range(),t=plus(view,n*7);if(t>=a&&t<=b){view=t;render()}};
 $('prev').onclick=()=>move(-1);$('next').onclick=()=>move(1);
 $('today').onclick=()=>{view=cur;render()};
@@ -131,23 +131,23 @@ const short=t=>date(t).toLocaleDateString('es-ES',{day:'numeric',month:'short'})
 // Avisos de grado: qué tocaría encadenar en la semana que se está viendo, y el camino completo
 const goals=(P,N,T,block,n)=>{
   const box=$('goal'),m=P?.[0],yes=m&&`<button type="button" class="go" data-g="sent">He encadenado ${m.g}</button>`;let h='';
-  if(S.done)h=view===cur?`<p><strong>¡Objetivo conseguido: ${S.obj}!</strong> Elige el siguiente en Mis datos.</p>`:'';
+  if(S.done)h=view===cur?`<p><strong>¡Objetivo conseguido: ${S.obj}!</strong> Elige el siguiente en Proyecto.</p>`:'';
   else if(P){const hit=P.filter(p=>p.at===view).at(-1),left=weeks(view,m.at),end=g=>g===S.obj?': es tu objetivo.':` para cumplir con tu objetivo de ${S.obj}.`;
     if(view===cur&&left<=0)h=`<p><strong>A estas alturas ya deberías poder encadenar un ${m.g}</strong>${end(m.g)} ¿Lo has conseguido?</p><div class="acts">${yes}<button type="button" data-g="later">Todavía no</button></div>`;
     else if(hit)h=`<p><strong>Esta semana ya deberías poder encadenar un ${hit.g}</strong>${end(hit.g)}</p>`;
     else if(view===cur&&left<=2)h=`<p><strong>En ${left} ${left>1?'semanas':'semana'} deberías poder encadenar un ${m.g}.</strong> Pruébalo en roca este sábado.</p>`}
   box.innerHTML=h;box.hidden=!h;
-  $('camino-t').textContent=S.obj?'Mi camino al '+S.obj:'Mi camino';$('camino-s').textContent=N>=1?`bloque ${block} de ${T/8}`:'';
+  $('camino').hidden=!!S.free;$('camino-t').textContent=S.obj?'Mi camino al '+S.obj:'Mi camino';$('camino-s').textContent=N>=1&&!S.free?`bloque ${block} de ${T/8}`:'';
   const log=(S.log||[]).map(l=>`<li class="got"><strong>${l.g}</strong> encadenado · ${short(l.d)}</li>`).join(''),undo=S.log?.length?'<button type="button" data-g="unsent">Deshacer el último</button>':'';
-  $('camino-b').innerHTML=P||S.done?`<p>${S.done?'Objetivo conseguido.':estimate2(P)}</p><ol class="way">${log}${(P||[]).map((p,i)=>`<li><strong>${p.g}</strong> hacia ${month(p.at<cur?cur:p.at)}${i?'':' · proyecto actual'}</li>`).join('')}</ol><div class="acts">${P?yes:''}${undo}</div><p class="note">Fechas orientativas para quien entrena con constancia y sale a roca. Es una estimación propia a partir de <a href="https://www.alessandromasullo.com/blog/analysis-of-4-million-climbing-ascents/" target="_blank" rel="noopener">registros de 8a.nu</a>. Se recalculan cada vez que marcas un grado.</p>`:`<p>${S.proy&&S.obj&&!S.done?estimate(S.proy,S.obj):'Elige tu proyecto actual y tu objetivo en Mis datos para ver las semanas estimadas y los grados intermedios.'}</p>`};
+  $('camino-b').innerHTML=P||S.done?`<p>${S.done?'Objetivo conseguido.':estimate2(P)}</p><ol class="way">${log}${(P||[]).map((p,i)=>`<li><strong>${p.g}</strong> hacia ${month(p.at<cur?cur:p.at)}${i?'':' · proyecto actual'}</li>`).join('')}</ol><div class="acts">${P?yes:''}${undo}</div><p class="note">Fechas orientativas para quien entrena con constancia y sale a roca. Es una estimación propia a partir de <a href="https://www.alessandromasullo.com/blog/analysis-of-4-million-climbing-ascents/" target="_blank" rel="noopener">registros de 8a.nu</a>. Se recalculan cada vez que marcas un grado.</p>`:`<p>${S.proy&&S.obj&&!S.done?estimate(S.proy,S.obj):'Elige tu proyecto actual y tu objetivo en Proyecto para ver las semanas estimadas y los grados intermedios.'}</p>`};
 const estimate2=P=>{const w=Math.max(1,weeks(cur,P.at(-1).at)+1);return`Te ${w>1?'quedan unas':'queda'} <strong>${w} ${w>1?'semanas':'semana'}</strong> para el ${S.obj}, hacia ${month(P.at(-1).at<cur?cur:P.at(-1).at)}.`};
 const render=()=>{
   const w=wk(),hard=!!w.hard,f=first(),N=f?weeks(f,view)+1:0,inBlock=N>=1,n=inBlock?(N-1)%8+1:0,T=total(),block=Math.ceil(N/8),P=path(),x=load();
   // cabecera
-  $('wname').textContent=inBlock?`Semana ${N} de ${T}`:view===cur?'Esta semana':f?'Antes del plan':'Semana';
+  $('wname').textContent=inBlock?`Semana ${N}${S.free?'':' de '+T}`:view===cur?'Esta semana':f?'Antes del plan':'Semana';
   $('wdates').textContent=short(view)+' – '+short(plus(view,6));
   const[a,b]=range();$('prev').disabled=view<=a;$('next').disabled=view>=b;$('today').hidden=view===cur;
-  $('now').textContent=[S.proy&&S.obj?`De ${S.proy} a ${S.obj}`:S.obj&&'Objetivo: '+S.obj,inBlock&&`Bloque ${block} de ${T/8}, semana ${n}: ${TXT[n]}`].filter(Boolean).join(' · ')||'Rellena Mis datos para adaptar el plan';
+  $('now').textContent=[S.free?'Sin plan':S.proy&&S.obj?`De ${S.proy} a ${S.obj}`:S.obj&&'Objetivo: '+S.obj,inBlock&&`Bloque ${block}${S.free?'':' de '+T/8}, semana ${n}: ${TXT[n]}`].filter(Boolean).join(' · ')||'Crea tu plan en Proyecto';
   // orden de la semana según el domingo
   (hard?[rest[0],box[0],rest[1]]:box).forEach((nodes,i)=>{slot[names[i]].replaceChildren(...nodes);slot[names[i]].querySelector('.d').textContent=D[i+1][1];
     $('t-'+names[i]).querySelector('.k').setAttribute('fill',D[hard?[2,1,2][i]:i+1][3])});
@@ -177,24 +177,39 @@ const ds=all('details'),sync=()=>{const o=ds.every(d=>d.open),t=o?'Cerrar todo':
 ds.forEach(d=>d.addEventListener('toggle',sync));
 $('all').onclick=()=>{const o=!ds.every(d=>d.open);ds.forEach(d=>d.open=o);sync()};
 
-// ---------- Mis datos ----------
-const fill=()=>F.forEach(i=>{$(i).value=S[i]??'';if($(i).selectedIndex<0)$(i).value=''});
+// ---------- Proyecto: Plan y Mis datos ----------
+const DATA=['peso','lastre','dom','fon','face'],dlg=$('datos');
+const planned=()=>!!(S.free||S.proy&&S.obj&&S.ini);
+const tab=t=>['plan','mis'].forEach(k=>{$('p-'+k).hidden=k!==t;$('s-'+k).setAttribute('aria-selected',k===t)});
+$('s-plan').onclick=()=>tab('plan');$('s-mis').onclick=()=>tab('mis');
+const fill=()=>{F.forEach(i=>{$(i).value=i==='ini'&&S.free?'':S[i]??'';if($(i).selectedIndex<0)$(i).value=''});guess()};
 const guess=()=>{const h=estimate($('proy').value,$('obj').value);$('est').innerHTML=h;$('est').hidden=!h};
 $('proy').onchange=$('obj').onchange=guess;
-const keep=()=>{const was=S;S={...S,...Object.fromEntries(F.map(k=>[k,$(k).value]))};
-  if(S.proy&&S.obj&&!S.ini)S.ini=cur;
-  if(S.proy!==(was.proy||'')||S.proy&&S.ini&&!S.base)S.base=S.proy&&S.ini?rebase(was.base?cur:sunday(S.ini),.5):null;
-  else if(S.base&&was.ini&&S.ini&&S.base.d===sunday(was.ini))S.base={...S.base,d:sunday(S.ini)};
-  if(S.obj!==was.obj||S.proy!==was.proy)S.done=false;
-  save();view=cur;remember();render();$('datos').close()};
-$('edit').onclick=()=>{fill();guess();$('datos').showModal()};
-$('x').onclick=()=>$('datos').close();
-$('datos').onclick=e=>{if(e.target===$('datos'))$('datos').close()};
-$('form').onsubmit=e=>{e.preventDefault();keep()};
+const valid=()=>{const a=G.indexOf($('proy').value),b=G.indexOf($('obj').value);return a>=0&&b>=a};
+const open=t=>{fill();tab(t||'plan');$('free').hidden=$('free-n').hidden=!!S.free;if(!dlg.open)dlg.showModal();dlg.scrollTop=0};
+// Guarda siempre los datos; mode: 'plan' = con objetivo, 'free' = sin límite ni objetivo, '' = sin tocar el plan
+const commit=mode=>{const was=S,v=k=>$(k).value;S={...S,...Object.fromEntries(DATA.map(k=>[k,v(k)]))};
+  if(mode==='free')S={...S,free:true,proy:'',obj:'',base:null,done:false,ini:S.ini||cur};
+  if(mode==='plan'){S={...S,free:false,proy:v('proy'),obj:v('obj'),ini:v('ini')||cur};
+    if(S.proy!==was.proy||!S.base)S.base=rebase(was.base?cur:sunday(S.ini),.5);
+    else if(was.ini&&S.base.d===sunday(was.ini))S.base={...S.base,d:sunday(S.ini)};
+    if(S.obj!==was.obj||S.proy!==was.proy)S.done=false}
+  save();view=cur;remember();render()};
+// Tras crear el plan por primera vez se pasa a Mis datos, si aún están vacíos
+const after=()=>{if(DATA.some(k=>S[k]!=null&&S[k]!==''))dlg.close();else{open('mis')}};
+const changed=()=>['proy','obj','ini'].some(k=>$(k).value!==(k==='ini'&&S.free?'':S[k]??''));
+$('form').onsubmit=e=>{e.preventDefault();
+  if(!$('p-mis').hidden){commit(changed()&&valid()?'plan':'');if(planned())dlg.close();else open('plan');return}
+  if(valid()){commit('plan');after()}
+  else{if(!$('proy').value||!$('obj').value)$('est').innerHTML='Elige tu proyecto actual y tu objetivo, o continúa sin plan.';$('est').hidden=false}};
+$('free').onclick=()=>{commit('free');after()};
+$('edit').onclick=()=>open();
+$('x').onclick=()=>dlg.close();
+dlg.onclick=e=>{if(e.target===dlg)dlg.close()};
 const ask=on=>{$('sure').hidden=!on;$('reset').hidden=on;if(on)$('sure').scrollIntoView({block:'end'})};
-$('reset').onclick=()=>ask(true);$('no').onclick=()=>ask(false);$('datos').addEventListener('close',()=>ask(false));
+$('reset').onclick=()=>ask(true);$('no').onclick=()=>ask(false);dlg.addEventListener('close',()=>ask(false));
 $('yes').onclick=()=>{try{Object.keys(localStorage).filter(k=>k.startsWith('escalada-')).forEach(k=>localStorage.removeItem(k))}catch{}
-  S={};W={};view=cur;fill();pick(new Date().getDay());render();$('datos').close();scrollTo(0,0)};
+  S={};W={};view=cur;pick(new Date().getDay());render();ask(false);scrollTo(0,0);open()};
 
 pick(new Date().getDay());render();
 // ---------- Cabecera plegable (móvil) ----------
@@ -222,6 +237,7 @@ addEventListener('wheel',e=>{if(e.target.closest('dialog')||e.ctrlKey)return;con
   else if(e.deltaY&&takes(Math.sign(e.deltaY))){e.preventDefault();fold(!folded());quiet=now+350}},{passive:false});
 document.querySelector('header').addEventListener('focusin',e=>{if(e.target.matches(':focus-visible'))fold(false)});
 if(location.hash)go(location.hash.slice(1));
+if(!planned())open(); // sin plan elegido, se pide al abrir
 // si la app se queda abierta y cambia el día, se recarga
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&iso(new Date())!==today)location.reload()});
 

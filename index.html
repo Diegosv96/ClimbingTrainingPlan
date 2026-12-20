@@ -14,7 +14,7 @@
 <link rel="icon" href="icon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="stylesheet" href="styles.css?v=15">
+<link rel="stylesheet" href="styles.css?v=16">
 </head>
 <body>
 
@@ -22,7 +22,7 @@
 <h1>Plan de entrenamiento de escalada</h1>
 <p class="desc">Tres sesiones de rocódromo entre semana y roca el sábado, en bloques de 8 semanas.</p>
 <div class="line">
-<button id="edit" aria-label="Mis datos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="3"/><circle cx="8" cy="17" r="3"/></svg><span>Mis datos</span></button>
+<button id="edit" aria-label="Proyecto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="3"/><circle cx="8" cy="17" r="3"/></svg><span>Proyecto</span></button>
 <div class="week" role="group" aria-label="Semana">
 <button id="prev" aria-label="Semana anterior">‹</button>
 <p aria-live="polite"><strong id="wname"></strong><span id="wdates"></span></p>
@@ -113,26 +113,37 @@
 </main>
 
 <dialog id="datos" aria-labelledby="dt"><form id="form" novalidate>
-<header><h2 id="dt">Mis datos</h2><button type="button" id="x" aria-label="Cerrar sin guardar">×</button></header>
-<div class="cue help"><p><strong>¿Cuántos kg pongo?</strong> Los que te dejen algo de margen al acabar:</p>
-<ul><li><strong>Hangs:</strong> aguantas los 10 s y podrías seguir 2–3 s más.</li><li><strong>Dominadas, fondos y face pulls:</strong> acabas la última serie y podrías hacer 2–3 repeticiones más.</li></ul>
-<p>El lastre es solo lo que añades a tu cuerpo: 0 si no llevas nada, en negativo si una polea te quita peso.</p></div>
+<header><h2 id="dt">Proyecto</h2><button type="button" id="x" aria-label="Cerrar sin guardar">×</button></header>
+<div class="seg" role="tablist"><button type="button" role="tab" id="s-plan" aria-controls="p-plan">Plan</button><button type="button" role="tab" id="s-mis" aria-controls="p-mis">Mis datos</button></div>
+<section id="p-plan" role="tabpanel" aria-labelledby="s-plan">
 <div class="two">
 <label>Proyecto actual en roca<select id="proy"></select></label>
 <label>Objetivo<select id="obj"></select></label>
 <div id="est" class="cue" aria-live="polite" hidden></div>
+<label class="wide">Inicio del plan<input id="ini" type="date"></label>
+</div>
+<p class="note">Si no pones fecha, el plan empieza esta semana.</p>
+<button class="go">Guardar plan</button>
+<button type="button" id="free">Continuar sin plan</button>
+<p class="note" id="free-n">Sin plan entrenas sin límite de semanas ni objetivo de grado. Puedes crear uno cuando quieras.</p>
+</section>
+<section id="p-mis" role="tabpanel" aria-labelledby="s-mis" hidden>
+<div class="cue help"><p><strong>¿Cuántos kg pongo?</strong> Los que te dejen algo de margen al acabar:</p>
+<ul><li><strong>Hangs:</strong> aguantas los 10 s y podrías seguir 2–3 s más.</li><li><strong>Dominadas, fondos y face pulls:</strong> acabas la última serie y podrías hacer 2–3 repeticiones más.</li></ul>
+<p>El lastre es solo lo que añades a tu cuerpo: 0 si no llevas nada, en negativo si una polea te quita peso.</p></div>
+<div class="two">
 <label>Tu peso (kg)<input id="peso" type="number" inputmode="decimal" step="0.5" min="30" max="200"></label>
 <label>Lastre hangs, lunes (kg)<input id="lastre" type="number" inputmode="decimal" step="0.5" min="-100" max="150"></label>
 <label>Lastre dominadas (kg)<input id="dom" type="number" inputmode="decimal" step="0.5" min="-100" max="150"></label>
 <label>Lastre fondos (kg)<input id="fon" type="number" inputmode="decimal" step="0.5" min="-100" max="150"></label>
 <label>Peso face pulls (kg)<input id="face" type="number" inputmode="decimal" step="0.5" min="0" max="150"></label>
-<label>Inicio del plan<input id="ini" type="date"></label>
 </div>
 <p class="note">Todo es opcional y se guarda solo en este navegador.</p>
-<button class="go">Guardar</button>
+<button class="go">Guardar mis datos</button>
 <button type="button" id="reset">Resetear todo</button>
 <div id="sure" class="cue" hidden><p><strong>¿Borrar todo?</strong> Se borran tus datos, los kg y el progreso de todas las semanas. No se puede deshacer.</p>
 <div class="two"><button type="button" id="no">Cancelar</button><button type="button" id="yes">Sí, borrar todo</button></div></div>
+</section>
 </form></dialog>
 
 <div id="timer" role="group" aria-label="Cronómetro de descanso"><div class="in">
@@ -140,6 +151,6 @@
 <button data-m="2">2 min</button><button data-m="3">3 min</button><button data-m="5">5 min</button><button id="stop">Reset</button>
 </div></div>
 
-<script src="app.js?v=15"></script>
+<script src="app.js?v=16"></script>
 </body>
 </html>

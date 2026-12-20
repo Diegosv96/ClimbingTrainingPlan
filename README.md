@@ -6,7 +6,8 @@ Web interactiva con un plan semanal de entrenamiento de escalada, en bloques de 
 - Semanas de domingo a sábado, con botones para ver las anteriores y las siguientes
 - Ejercicios con casilla y botón para guardar el día y evitar cambios sin querer
 - Semanas estimadas hasta el objetivo según el grado, en bloques de 8, con avisos de qué grado tocaría encadenar
-- Objetivo, proyecto, peso, lastres y fecha de inicio a medida, en un panel que se abre solo cuando hace falta
+- Ventana Proyecto con dos apartados: Plan (proyecto, objetivo e inicio) y Mis datos (peso y lastres)
+- Opción de continuar sin plan, sin límite de semanas ni objetivo
 - Contador de kg en hangs, dominadas, fondos y face pulls, y cálculo de la carga de los suaves
 - Si escalas fuerte el domingo, esa misma semana se adapta sola
 - Cronómetro de descanso y guías de calentamiento, flexibilidad, técnica y cabeza

@@ -208,3 +208,10 @@ dialog input[type=date]::-webkit-date-and-time-value{text-align:left;margin:0}
 .way li::before{content:"";position:absolute;left:4px;top:5px;width:14px;height:14px;border-radius:50%;border:2.5px solid var(--btn)}
 .way li:not(:last-child)::after{content:"";position:absolute;left:10px;top:22px;bottom:-11px;width:2px;background:var(--line)}
 .way .got::before{background:var(--btn)}
+
+/* Ventana Proyecto: pestañas Plan y Mis datos */
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:12px;background:var(--field)}
+.seg button{border-color:transparent;background:transparent;color:var(--ink)}
+.seg button[aria-selected=true]{background:var(--btn);color:var(--btnink)}
+#p-plan,#p-mis{display:grid;gap:16px}
+.wide{grid-column:1/-1}
