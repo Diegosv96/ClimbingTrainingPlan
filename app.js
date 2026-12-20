@@ -174,7 +174,7 @@ const render=()=>{
     e.querySelector('small').textContent=past()&&v===null?'':k==='lastre'?(one&&x?`Inicio del bloque: ${num(one.t)} kg en total. ${past()?'Esta':'Ahora'}: ${num(x.t)} kg (${x.t===one.t?'igual':num((x.t/one.t-1)*100,1)+' %'}).`:v<0?'En negativo: kg que quitas con polea.':'Sube 1–2 kg si la última vez salieron limpios los 5.'):past()?'':'Sube 2,5 kg si en la última serie te quedaban 2–3 repeticiones.'})};
 
 // ---------- Guías ----------
-const ds=all('details'),sync=()=>{const o=ds.every(d=>d.open),t=o?'Cerrar todo':'Abrir todo',b=$('all');b.classList.toggle('on',o);b.setAttribute('aria-label',t);b.title=t};
+const ds=all('#plan details'),sync=()=>{const o=ds.every(d=>d.open),t=o?'Cerrar todo':'Abrir todo',b=$('all');b.classList.toggle('on',o);b.setAttribute('aria-label',t);b.title=t};
 ds.forEach(d=>d.addEventListener('toggle',sync));
 $('all').onclick=()=>{const o=!ds.every(d=>d.open);ds.forEach(d=>d.open=o);sync()};
 
@@ -187,7 +187,7 @@ const fill=()=>{F.forEach(i=>{$(i).value=i==='ini'&&S.free?'':S[i]??'';if($(i).s
 const guess=()=>{const h=estimate($('proy').value,$('obj').value);$('est').innerHTML=h;$('est').hidden=!h};
 $('proy').onchange=$('obj').onchange=guess;
 const valid=()=>{const a=G.indexOf($('proy').value),b=G.indexOf($('obj').value);return a>=0&&b>=a};
-const open=t=>{fill();tab(t||'plan');$('free').hidden=$('free-n').hidden=!!S.free;if(!dlg.open)dlg.showModal();dlg.scrollTop=0};
+const open=t=>{fill();tab(t||'plan');$('free').hidden=$('free-n').hidden=!!S.free;if(!dlg.open){$('help').open=false;dlg.showModal()}dlg.scrollTop=0};
 // Guarda siempre los datos; mode: 'plan' = con objetivo, 'free' = sin límite ni objetivo, '' = sin tocar el plan
 const commit=mode=>{const was=S,v=k=>$(k).value;S={...S,...Object.fromEntries(DATA.map(k=>[k,v(k)]))};
   if(mode==='free')S={...S,free:true,proy:'',obj:'',base:null,done:false,ini:S.ini||cur};

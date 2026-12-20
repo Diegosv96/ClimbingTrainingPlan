@@ -14,7 +14,7 @@
 <link rel="icon" href="icon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="stylesheet" href="styles.css?v=18">
+<link rel="stylesheet" href="styles.css?v=19">
 </head>
 <body>
 
@@ -128,10 +128,10 @@
 <p class="note" id="free-n">Sin plan entrenas sin límite de semanas ni objetivo de grado. Puedes crear uno cuando quieras.</p>
 </section>
 <section id="p-mis" role="tabpanel" aria-labelledby="s-mis" hidden>
-<div class="cue help"><p><strong>¿Cuántos kg pongo?</strong></p>
+<details class="cue help" id="help"><summary><b>¿Cuántos kg pongo?</b></summary><div class="why">
 <p><strong>Hangs:</strong> aguantas los 10 s y podrías seguir 2–3 s más.</p>
 <p><strong>Dominadas, fondos y face pulls:</strong> acabas la última serie y podrías hacer 2–3 repeticiones más.</p>
-<p>El lastre es solo lo que añades a tu cuerpo, negativo si una polea te quita peso.</p></div>
+<p>El lastre es solo lo que añades a tu cuerpo, negativo si una polea te quita peso.</p></div></details>
 <div class="two">
 <label>Tu peso (kg)<input id="peso" type="number" inputmode="decimal" step="0.5" min="30" max="200"></label>
 <label>Lastre hangs, lunes (kg)<input id="lastre" type="number" inputmode="decimal" step="0.5" min="-100" max="150"></label>
@@ -152,6 +152,6 @@
 <button data-m="2">2 min</button><button data-m="3">3 min</button><button data-m="5">5 min</button><button id="stop">Reset</button>
 </div></div>
 
-<script src="app.js?v=18"></script>
+<script src="app.js?v=19"></script>
 </body>
 </html>
