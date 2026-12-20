@@ -193,3 +193,6 @@ dialog form,dialog .two,dialog label{max-width:100%}
 dialog input,dialog select{max-width:100%;min-width:0}
 dialog input[type=date]{-webkit-appearance:none;appearance:none;display:block;height:44px;text-align:left}
 dialog input[type=date]::-webkit-date-and-time-value{text-align:left;margin:0}
+
+/* Más separación entre el día y las guías */
+#plan .head{margin-top:56px}
