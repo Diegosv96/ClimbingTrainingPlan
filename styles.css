@@ -167,3 +167,4 @@ html{scroll-padding-top:calc(88px + var(--strip))}
    La altura mínima permite ese desplazamiento también en los días cortos. */
 @media(max-width:600px){body{min-height:calc(100vh + var(--head,0px));min-height:calc(100dvh + var(--head,0px))}}
 html{overflow-anchor:none}
+#timer{transition:background-color .2s}#timer.on{background:#1c7a3a;border-color:#12552a}#timer.fin{border-color:#c9a400}

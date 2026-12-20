@@ -157,12 +157,22 @@ else if(phone.matches&&F.some(k=>S[k])){
 // si la app se queda abierta y cambia el día, se recarga
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&iso(new Date())!==today)location.reload()});
 
-// Descanso
-let end=0,iv,ac;const tick=()=>{const r=Math.max(0,Math.ceil((end-Date.now())/1000));$('clock').textContent=Math.floor(r/60)+':'+pad(r%60);
-if(!r){clearInterval(iv);$('timer').classList.add('fin');$('clock').textContent='¡Ya!';navigator.vibrate?.(400);try{const o=ac.createOscillator(),g=ac.createGain();g.gain.value=.2;o.frequency.value=880;o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+.5)}catch{}}};
-const halt=()=>{clearInterval(iv);$('timer').classList.remove('fin');$('clock').textContent='0:00'};
-all('[data-m]').forEach(b=>b.onclick=()=>{halt();try{ac??=new AudioContext();ac.resume()}catch{}end=Date.now()+b.dataset.m*6e4;tick();iv=setInterval(tick,250)});
+// ---------- Cronómetro de descanso ----------
+let end=0,iv,ac,wake;
+const timer=c=>{$('timer').classList.remove('on','fin');if(c)$('timer').classList.add(c)};
+// Pantalla encendida mientras cuenta: con el móvil bloqueado la web no puede avisar
+const awake=async()=>{try{wake=await navigator.wakeLock?.request('screen');if(!end)sleep()}catch{}};
+const sleep=()=>{wake?.release().catch(()=>{});wake=null};
+// Vibra donde el navegador lo permite (en iPhone no existe esta función) y pita tres veces
+const alarm=()=>{navigator.vibrate?.([300,150,300,150,500]);
+  try{[0,.3,.6].forEach(d=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+d;g.gain.value=.3;o.frequency.value=880;o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.18)})}catch{}};
+const tick=()=>{const r=Math.max(0,Math.ceil((end-Date.now())/1000));$('clock').textContent=Math.floor(r/60)+':'+pad(r%60);
+  if(!r){clearInterval(iv);end=0;timer('fin');$('clock').textContent='¡Ya!';sleep();alarm()}};
+const halt=()=>{clearInterval(iv);end=0;timer();sleep();navigator.vibrate?.(0);$('clock').textContent='0:00'};
+all('[data-m]').forEach(b=>b.onclick=()=>{halt();try{ac??=new AudioContext();ac.resume()}catch{}
+  end=Date.now()+b.dataset.m*6e4;timer('on');tick();iv=setInterval(tick,250);awake()});
 $('stop').onclick=halt;
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&end){tick();if(end)awake()}});
 
 // ---------- Sin zoom ----------
 // iOS ignora user-scalable=no, así que los gestos se cancelan también aquí.
