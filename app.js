@@ -136,7 +136,10 @@ $('edit').onclick=()=>{fill();$('datos').showModal()};
 $('x').onclick=()=>$('datos').close();
 $('datos').onclick=e=>{if(e.target===$('datos'))$('datos').close()};
 $('form').onsubmit=e=>{e.preventDefault();keep()};
-$('reset').onclick=()=>{$('ini').value=cur;keep()};
+const ask=on=>{$('sure').hidden=!on;$('reset').hidden=on;if(on)$('sure').scrollIntoView({block:'end'})};
+$('reset').onclick=()=>ask(true);$('no').onclick=()=>ask(false);$('datos').addEventListener('close',()=>ask(false));
+$('yes').onclick=()=>{try{Object.keys(localStorage).filter(k=>k.startsWith('escalada-')).forEach(k=>localStorage.removeItem(k))}catch{}
+  S={};W={};view=cur;fill();pick(new Date().getDay());render();$('datos').close();scrollTo(0,0)};
 
 pick(new Date().getDay());render();
 if(location.hash)go(location.hash.slice(1));

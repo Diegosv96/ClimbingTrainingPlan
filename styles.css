@@ -104,3 +104,4 @@ dialog header{all:unset;display:flex;justify-content:space-between;align-items:c
 .locked .ex label{cursor:default}.locked .step button{display:none}.locked .step output{min-width:0}
 .ex input:disabled{opacity:1}
 [hidden]{display:none!important}
+#sure{display:grid;gap:12px}#yes{background:#b3261e;color:#fff;border-color:transparent}
