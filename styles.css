@@ -89,8 +89,11 @@ dialog header{all:unset;display:flex;justify-content:space-between;align-items:c
 
 #swap,#future{margin-bottom:24px}#swap a{color:inherit}
 /* Guardar día */
-.save{margin-top:18px;width:100%;max-width:360px}
-.locked .save{background:var(--bg);color:var(--btn);border-color:var(--btn)}
+.day{position:relative}.day:has(.save:not([hidden])) h2{padding-right:56px}
+.save{position:absolute;top:-8px;right:0;width:44px;height:44px;padding:0;display:grid;place-items:center;background:var(--btn);color:var(--btnink);border:1.5px solid var(--btn)}
+.save svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.save .pen,.locked .save .disk{display:none}.locked .save .pen{display:inline}
+.locked .save{background:var(--bg);color:var(--btn)}
 .locked .ex label{cursor:default}.locked .step button{display:none}.locked .step output{min-width:0}
 .ex input:disabled{opacity:1}
 [hidden]{display:none!important}

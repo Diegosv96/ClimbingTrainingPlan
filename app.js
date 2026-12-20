@@ -45,8 +45,9 @@ addEventListener('hashchange',()=>go(location.hash.slice(1)));
 
 // Cada día: contenido intercambiable (slot) y botón de guardar
 const slot={};
+const ICONS='<svg viewBox="0 0 24 24" aria-hidden="true"><g class="disk"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H16l4 4v10.5a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 18.5z"/><path d="M8 4v5h7V4M7.5 20v-6.5h9V20"/></g><path class="pen" d="M4 20l1-4.5L16.5 4a1.8 1.8 0 0 1 2.6 0l.9.9a1.8 1.8 0 0 1 0 2.6L8.5 19zM14.5 6l3.5 3.5"/></svg>';
 D.forEach(([id])=>{const s=$(id),v=slot[id]=document.createElement('div'),b=document.createElement('button');
-  v.append(...s.childNodes);b.className='save go';b.type='button';s.append(v,b);
+  v.append(...s.childNodes);b.className='save';b.type='button';b.innerHTML=ICONS;s.append(v,b);
   b.onclick=()=>{const l=!locked(id);edit(w=>w.lock[id]=l);render()}});
 // Sin decisión previa, las semanas pasadas están protegidas
 const locked=id=>future()||(wk().lock[id]??past());
@@ -116,7 +117,7 @@ const render=()=>{
     const u=slot[id].querySelector('.ex:not(.plain)');
     if(u){const q=c.filter(e=>e.checked).length,sm=slot[id].querySelector('small');ok+=q;tot+=c.length;sm.textContent=`${sm.dataset.t} · ${q} de ${c.length} completados`}
     s.classList.toggle('locked',lk);
-    const bt=s.lastElementChild;bt.hidden=!c.length||future();bt.textContent=lk?'Modificar':'Guardar día';
+    const bt=s.lastElementChild;bt.hidden=!c.length||future();bt.title=lk?'Modificar':'Guardar día';bt.setAttribute('aria-label',bt.title);
     const saved=w.lock[id]===true&&c.length>0;t.classList.toggle('ok',saved);t.classList.toggle('now',isNow);
     t.setAttribute('aria-label',l+(isNow?', hoy':'')+(saved?', guardado':''))});
   $('bar').style.width=tot?ok/tot*100+'%':0;$('prog').textContent=`${ok} de ${tot}`;$('prog').setAttribute('aria-label',`${ok} de ${tot} completados esta semana`);
