@@ -26,7 +26,8 @@ button{cursor:pointer}button.go{background:var(--btn);color:var(--btnink);border
 header{background:var(--wall);color:#fff;padding-block:28px 18px}
 h1{font-size:clamp(32px,6vw,48px)}
 header p{margin-top:8px;max-width:60ch}
-header a{display:inline-block;color:#fff;padding-block:8px}
+#edit{display:inline-flex;gap:8px;align-items:center;margin-top:14px;background:#ffffff1f;border-color:#ffffff80;color:#fff}
+#edit svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
 #now{font-weight:500;color:#ffd84d}
 nav{position:sticky;top:0;z-index:3;background:#0d8799 radial-gradient(#075766 1.6px,transparent 2px) 0 0/28px 28px;border-bottom:6px solid #075766}
 nav .in{position:relative;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));padding-block:6px}
@@ -44,17 +45,20 @@ nav .long{display:none}
 <h1>Plan de escalada</h1>
 <p>Tres sesiones de rocódromo entre semana y roca el sábado, en bloques de 8 semanas.</p>
 <p id="now"></p>
-<p><a href="#datos">Cambiar tus datos</a></p>
+<button id="edit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="3"/><circle cx="8" cy="17" r="3"/></svg><span>Mis datos</span></button>
 </div></header>
 <nav aria-label="Días de la semana"><div class="in" id="tabs" role="tablist"></div></nav>
 
 <style>
 main{display:grid;gap:40px;padding-block:28px 48px}
-@media(min-width:900px){main{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);align-items:start}}
+main#main{max-width:820px}
 .day{min-height:300px}.day[hidden]{display:none}
 .day h2{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;margin-bottom:12px}
 .day h2 b{font-weight:inherit}.day h2 small{font-size:16px;font-weight:400;color:var(--soft)}
-.head{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:40px 0 8px}.head h2{flex:1 0 100%}
+.head{display:flex;justify-content:space-between;align-items:center;margin:40px 0 4px}
+#all{width:44px;padding:0;border:0;background:var(--field);color:var(--btn);display:grid;place-items:center}
+#all svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+#all .c,#all.on .o{display:none}#all.on .c{display:inline}
 details{border-bottom:1.5px solid var(--line)}
 summary{display:flex;align-items:center;gap:12px;min-height:58px;padding:8px 0;cursor:pointer;list-style:none;font-size:18px;font-weight:500;line-height:1.3}
 summary::-webkit-details-marker{display:none}
@@ -75,7 +79,7 @@ details[open]>summary::after{transform:rotate(225deg);margin-bottom:-4px}
 .cue{background:var(--field);padding:12px 14px;border-radius:10px}
 @media(max-width:500px){details .body{padding-left:0}}
 </style>
-<main class="in">
+<main class="in" id="main">
 <div id="plan">
 <section class="day" id="lunes" role="tabpanel" aria-labelledby="t-lunes"><h2><b>Lunes: dedos y panel</b><small>1 h 25</small></h2><div class="body">
 <ul class="ex"><li><a href="#calentamiento">Calentar</a>: 20 min</li><li>Hangs: 5 × 10 s, 3 min de descanso. 4 dedos, semiarqueo, regleta de 20 mm, margen de 2–3 s<span data-v="lun"></span></li><li>Descansar 5 min antes del panel</li><li>Kilter o panel similar a 40°: 2 proyectos fijos + 1 bloque nuevo, 3–4 pegues por bloque, 3–4 min de descanso</li></ul>
@@ -101,7 +105,7 @@ details[open]>summary::after{transform:rotate(225deg);margin-bottom:-4px}
 <p>Si el domingo escalas fuerte, la semana siguiente queda así:</p>
 <ul><li>Lunes: descanso</li><li>Martes: la sesión del lunes</li><li>Miércoles: descanso</li><li>Jueves: técnica, como siempre</li></ul></div></section>
 
-<div class="head"><h2>Guías</h2><button id="open">Abrir todo</button><button id="close">Cerrar todo</button><button id="copy">Copiar plan</button></div>
+<div class="head"><h2>Guías</h2><button id="all" aria-label="Abrir todo" title="Abrir todo"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="o" d="M6 5l6 6 6-6M6 13l6 6 6-6"/><path class="c" d="M6 11l6-6 6 6M6 19l6-6 6 6"/></svg></button></div>
 
 <details id="calentamiento" style="--c:#e8413c"><summary><i></i><b>Calentamiento</b><small>20 min</small></summary><div class="body">
 <ol><li><strong>Entrar en calor (3 min):</strong> cinta, bici, remo o comba, suave</li><li><strong>Movilidad (4 min):</strong> círculos de hombros y muñecas, cadera, y 2 × 8 dominadas escapulares</li><li><strong>Bloques (7 min):</strong> 4–5, de muy fácil a medio</li><li><strong>Dedos (6 min):</strong> regleta de 20 mm con los pies apoyados, 3 × 10 s al 30, 50 y 70 % de esfuerzo</li></ol>
@@ -139,28 +143,44 @@ details[open]>summary::after{transform:rotate(225deg);margin-bottom:-4px}
 <details id="progresion" style="--c:#2fb457"><summary><i></i><b>Progresión</b><small>8 semanas</small></summary><div class="body">
 <ul><li><strong>Semanas 1–3:</strong> +1–2 kg en hangs si los 5 salen limpios</li><li><strong>Semana 4:</strong> mitad de volumen, sin proyectos</li><li><strong>Semanas 5–7:</strong> seguir subiendo</li><li><strong>Semana 8:</strong> mitad de series, sin proyectos. El jueves, en vez de la sesión normal, test: el máximo peso que aguantas 10 s con 2–3 s de margen, comparado con la semana 1</li><li><strong>Proyectos de panel:</strong> repetir hasta encadenar, 2–3 semanas como máximo</li><li><strong>Densidad:</strong> pasar a 5 rondas, luego a 2 min de descanso, luego a un circuito más duro</li><li><strong>Gimnasio:</strong> +2,5 kg la semana siguiente si completas todas las series y en la última podrías hacer 2 o más repeticiones extra</li></ul></div></details>
 
+<details id="progreso" style="--c:#ff6a2b"><summary><i></i><b>Mis hangs</b></summary><div class="body">
+<p id="res" aria-live="polite"></p>
+<div class="two">
+<label>Semana<select id="sem"></select></label>
+<button class="go" id="save">Guardar lunes</button>
+</div>
+<div id="log"></div></div></details>
+
 <details id="reglas" style="--c:#e8413c"><summary><i></i><b>Reglas</b></summary><div class="body">
 <ul><li><strong>Nivel:</strong> es un plan para quien ya escala con regularidad. Si estás empezando, cambia los hangs y el panel por bloque fácil</li><li><strong>Semana con solo 2 días:</strong> lunes igual. Miércoles sin gimnasio y con 3 vías de técnica después de calentar</li><li><strong>Menos de 6 h de sueño:</strong> sin hangs fuertes ni proyectos de panel</li><li><strong>Dolor agudo o en un solo dedo:</strong> parar la sesión</li><li><strong>Hora límite:</strong> acaba a tiempo para dormir bien. Si entrenas de noche, acorta la sesión antes que el sueño</li></ul></div></details>
 </div>
 
+
+</main>
+
 <style>
-aside{background:var(--field);border-radius:16px;padding:22px 18px;display:grid;gap:16px}
-aside .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-aside h3{font-size:18px;margin-top:8px}aside .two>button{align-self:end}
-aside label{display:grid;gap:4px;font-size:15px;align-content:end}
-aside input,aside select{width:100%}
-#res{font-size:17px}#res strong{font-size:30px;line-height:1.15;display:block;color:var(--hot)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 12px}
+.two>button{align-self:end}
+label:has(>select),dialog label{display:grid;gap:4px;font-size:15px;align-content:end}
+select,dialog input{width:100%}
+dialog{width:min(520px,100%);max-width:none;max-height:92%;margin:auto auto 0;border:0;border-radius:20px 20px 0 0;padding:0;background:var(--bg);color:var(--ink);overflow-y:auto}
+dialog::backdrop{background:#04191dbf}
+@media(min-width:600px){dialog{margin:auto;border-radius:20px}}
+dialog form{display:grid;gap:16px;padding:20px 16px calc(16px + env(safe-area-inset-bottom,0px))}
+dialog header{all:unset;display:flex;justify-content:space-between;align-items:center}
+#x{width:44px;padding:0;border:0;background:var(--field);font-size:24px;line-height:1}
+#res strong{font-size:28px;line-height:1.2;display:block;color:var(--hot)}
 #log{display:grid;gap:8px}
-#log div{display:grid;grid-template-columns:62px minmax(0,1fr) 66px 44px;gap:8px;align-items:center;font-size:15px}
+#log div{display:grid;grid-template-columns:62px minmax(0,1fr) 66px 50px;gap:8px;align-items:center;font-size:15px}
 #log s{display:block;height:16px;border-radius:8px;background:var(--btn)}
-#log button{min-height:44px;padding:0;background:none;border:0;color:var(--soft);font-size:14px}
+#log button{padding:0;background:none;border:0;color:var(--soft);font-size:14px}
 .note{font-size:14px;color:var(--soft)}
 </style>
-<aside id="datos">
-<h2>Tus datos</h2>
+<dialog id="datos" aria-labelledby="dt"><form id="form" novalidate>
+<header><h2 id="dt">Mis datos</h2><button type="button" id="x" aria-label="Cerrar sin guardar">×</button></header>
 <div class="two">
-<label>Objetivo<input id="obj" type="text" maxlength="12" autocomplete="off" placeholder="p. ej. 7a"></label>
-<label>Proyecto en roca<input id="proy" type="text" maxlength="12" autocomplete="off" placeholder="p. ej. 6c"></label>
+<label>Objetivo<select id="obj"><option value="">Sin elegir</option><option>5a</option><option>5b</option><option>5c</option><option>6a</option><option>6a+</option><option>6b</option><option>6b+</option><option>6c</option><option>6c+</option><option>7a</option><option>7a+</option><option>7b</option><option>7b+</option><option>7c</option><option>7c+</option><option>8a</option><option>8a+</option><option>8b</option><option>8b+</option><option>8c</option><option>8c+</option><option>9a</option></select></label>
+<label>Proyecto en roca<select id="proy"><option value="">Sin elegir</option><option>5a</option><option>5b</option><option>5c</option><option>6a</option><option>6a+</option><option>6b</option><option>6b+</option><option>6c</option><option>6c+</option><option>7a</option><option>7a+</option><option>7b</option><option>7b+</option><option>7c</option><option>7c+</option><option>8a</option><option>8a+</option><option>8b</option><option>8b+</option><option>8c</option><option>8c+</option><option>9a</option></select></label>
 <label>Tu peso (kg)<input id="peso" type="number" inputmode="decimal" step="0.5" min="30" max="200"></label>
 <label>Lastre hangs, lunes (kg)<input id="lastre" type="number" inputmode="decimal" step="0.5" min="-100" max="150"></label>
 <label>Lastre dominadas (kg)<input id="dom" type="number" inputmode="decimal" step="0.5" min="-100" max="150"></label>
@@ -168,18 +188,10 @@ aside input,aside select{width:100%}
 <label>Peso face pulls (kg)<input id="face" type="number" inputmode="decimal" step="0.5" min="0" max="150"></label>
 <label>Inicio del bloque<input id="ini" type="date"></label>
 </div>
-<p class="note">Todo es opcional. Si te ayudas con polea, escribe el lastre en negativo.</p>
-<p id="res" aria-live="polite"></p>
-<h3>Progreso de los hangs</h3>
-<div class="two">
-<label>Semana<select id="sem"></select></label>
-<button class="go" id="save">Guardar lunes</button>
-</div>
-<div id="log"></div>
-<button id="reset">Empezar un bloque nuevo</button>
-<p class="note">Se guarda solo en este navegador. Los ejercicios marcados se borran cada lunes.</p>
-</aside>
-</main>
+<p class="note">Todo es opcional. Si te ayudas con polea, escribe el lastre en negativo. Se guarda solo en este navegador.</p>
+<button class="go">Guardar</button>
+<button type="button" id="reset">Empezar un bloque nuevo</button>
+</form></dialog>
 
 <style>
 #timer{position:fixed;inset:auto 0 0;z-index:4;background:var(--wall);color:#fff;padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -219,17 +231,14 @@ const go=id=>{const i=D.findIndex(d=>d[0]===id),d=$(id);if(i>=0){pick(i);top()}e
 pick(today);
 addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a){e.preventDefault();go(a.getAttribute('href').slice(1))}});
 addEventListener('hashchange',()=>go(location.hash.slice(1)));if(location.hash)go(location.hash.slice(1));
-$('open').onclick=()=>all('details').forEach(d=>d.open=true);
-$('close').onclick=()=>all('details').forEach(d=>d.open=false);
-
-// Copiar todo como texto plano
-const text=()=>'Plan de escalada\n\n'+all('.day,details').map(d=>{const sm=d.querySelector('small');return[d.querySelector('b').textContent+(sm?' ('+(sm.dataset.t||sm.textContent)+')':''),...[...d.querySelectorAll('.body h3,.body p,.body li')].map(e=>e.tagName==='LI'?(e.parentNode.tagName==='OL'?[...e.parentNode.children].indexOf(e)+1+'. ':'• ')+e.textContent:(e.tagName==='H3'?'\n':'')+e.textContent)].join('\n')}).join('\n\n');
-$('copy').onclick=async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText(text());b.textContent='Copiado'}catch{b.textContent='No se pudo copiar'}setTimeout(()=>b.textContent='Copiar plan',2000)};
+const ds=all('details'),sync=()=>{const o=ds.every(d=>d.open),t=o?'Cerrar todo':'Abrir todo',b=$('all');b.classList.toggle('on',o);b.setAttribute('aria-label',t);b.title=t};
+ds.forEach(d=>d.addEventListener('toggle',sync));
+$('all').onclick=()=>{const o=!ds.every(d=>d.open);ds.forEach(d=>d.open=o);sync()};
 
 // Ejercicios marcados, por semana natural
 const wk=iso(monday(now));let T=get('marcas',{});if(T.wk!==wk)T={wk,on:{}};
-all('.ex').forEach(u=>{const d=u.closest('.day'),sm=d.querySelector('small'),base=sm.dataset.t=sm.textContent;
-const count=()=>{const n=u.querySelectorAll(':checked').length;sm.textContent=base+(n?' · '+n+' de '+u.children.length+' hechos':'')};
+all('.ex').forEach(u=>{const d=u.closest('.day'),sm=d.querySelector('small'),base=sm.textContent;
+const count=()=>{const n=u.querySelectorAll(':checked').length;sm.textContent=base+' · '+n+' de '+u.children.length+' completados'};
 [...u.children].forEach((li,i)=>{const id=d.id+'-'+i,l=document.createElement('label'),c=document.createElement('input'),t=document.createElement('span');
 c.type='checkbox';c.id=id;c.checked=!!T.on[id];t.append(...li.childNodes);l.append(c,t);li.append(l);
 c.onchange=()=>{T.on[id]=c.checked;set('marcas',T);count()}});count()});
@@ -237,7 +246,7 @@ c.onchange=()=>{T.on[id]=c.checked;set('marcas',T);count()}});count()});
 // Datos de quien lo usa
 const F=['obj','proy','peso','lastre','dom','fon','face','ini'],old=get('hangs',null);
 const V=get('datos',{peso:old?.p,lastre:old?.l,ini:get('inicio','')});
-F.forEach(i=>$(i).value=V[i]??'');
+let S=V;const fill=()=>F.forEach(i=>{$(i).value=S[i]??'';if($(i).selectedIndex<0)$(i).value=''});fill();
 const val=i=>{const n=parseFloat($(i).value);return isFinite(n)?n:null};
 const load=()=>{const p=val('peso'),l=val('lastre');return p>0&&l!==null&&p+l>0?{p,l,t:p+l}:null};
 const extra=n=>n>0?num(n,1)+' kg de lastre':n<0?'quita '+num(-n)+' kg':'sin lastre';
@@ -253,18 +262,23 @@ const w=x&&Math.round((x.t*.9-x.p)*2)/2;
 put('mie',x?': '+extra(w)+(w<0?' con polea, o sin lastre 6–7 s':''):'');
 for(const k of['dom','fon']){const g=val(k);put(k,g===null?', con 2 repeticiones de margen':' ('+extra(g)+')')}
 const fp=val('face');put('face',fp===null?', con 2 repeticiones de margen':' ('+num(fp)+' kg)');
-$('res').innerHTML=x?`Lunes: ${num(x.t)} kg en total. El miércoles:<strong>${extra(w)}</strong>`:'Con tu peso y el lastre de los hangs calculo la carga del miércoles.';
+$('res').innerHTML=x?`Lunes: ${num(x.t)} kg en total. El miércoles:<strong>${extra(w)}</strong>`:'Añade tu peso y el lastre de los hangs en Mis datos para calcular la carga del miércoles.';
 $('save').disabled=!x;
 const st=n<1&&$('ini').value?'El bloque aún no ha empezado':n>8?'Bloque de 8 semanas terminado':n?'Semana '+n+' de 8: '+W[n]:'';
-$('now').textContent=[o&&'Objetivo: '+o,st].filter(Boolean).join(' · ')||'Pon tu objetivo, tu peso y la fecha de inicio en Tus datos.'};
+$('now').textContent=[o&&'Objetivo: '+o,st].filter(Boolean).join(' · ')||'Añade tu objetivo, tu peso y la fecha de inicio para adaptar el plan.'};
 const weekSel=()=>$('sem').value=Math.min(8,Math.max(1,week()));
-F.forEach(i=>$(i).oninput=()=>{set('datos',Object.fromEntries(F.map(k=>[k,$(k).value])));if(i==='ini')weekSel();paint()});
+const keep=()=>{S=Object.fromEntries(F.map(k=>[k,$(k).value]));set('datos',S);weekSel();paint()};
+$('edit').onclick=()=>{fill();$('datos').showModal()};
+$('x').onclick=()=>$('datos').close();
+$('datos').onclick=e=>{if(e.target===$('datos'))$('datos').close()};
+$('datos').addEventListener('close',fill);
+$('form').onsubmit=e=>{e.preventDefault();keep();$('datos').close()};
 const draw=()=>{const k=Object.keys(L).sort((a,b)=>a-b),mx=Math.max(...k.map(i=>L[i].t)),f=L[1]?.t;
 $('log').innerHTML=k.length?k.map(i=>`<div><span>Sem. ${+i}</span><s style="width:${L[i].t/mx*100}%"></s><span>${num(L[i].t)} kg</span><button data-d="${+i}" aria-label="Borrar semana ${+i}">Borrar</button></div>`).join('')+(f&&k.length>1?`<p>Cambio desde la semana 1: <strong>${num((L[k.at(-1)].t/f-1)*100,1)} %</strong></p>`:''):'<p class="note">Guarda la semana 1: sin ella, el test de la semana 8 no se puede comparar.</p>'};
 $('save').onclick=()=>{const x=load();if(x){L[$('sem').value]=x;set('registro',L);draw()}};
 $('log').onclick=e=>{const d=e.target.dataset.d;if(d){delete L[d];set('registro',L);draw()}};
 let ask;$('reset').onclick=e=>{const b=e.currentTarget;clearTimeout(ask);
-if(b.dataset.ok){delete b.dataset.ok;b.textContent='Empezar un bloque nuevo';L={};set('registro',L);$('ini').value=iso(monday(now));$('ini').oninput();draw()}
+if(b.dataset.ok){delete b.dataset.ok;b.textContent='Empezar un bloque nuevo';L={};set('registro',L);$('ini').value=iso(monday(now));keep();draw();$('datos').close()}
 else{b.dataset.ok=1;b.textContent='Se borrará el progreso. Toca otra vez';ask=setTimeout(()=>{delete b.dataset.ok;b.textContent='Empezar un bloque nuevo'},4000)}};
 weekSel();paint();draw();
 

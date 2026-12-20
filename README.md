@@ -4,7 +4,7 @@ Web interactiva con un plan semanal de entrenamiento de escalada, en bloques de 
 
 - Barra de navegación para cambiar de día
 - Ejercicios con casilla, que se vacían cada lunes
-- Objetivo, proyecto, peso, lastres y fecha de inicio a medida
+- Objetivo, proyecto, peso, lastres y fecha de inicio a medida, en un panel que se abre solo cuando hace falta
 - Cálculo de la carga de los hangs suaves y registro por semana
 - Cronómetro de descanso y guías de calentamiento, flexibilidad, técnica y cabeza
 
