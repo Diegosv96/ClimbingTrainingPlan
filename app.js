@@ -152,4 +152,13 @@ if(!r){clearInterval(iv);$('timer').classList.add('fin');$('clock').textContent=
 const halt=()=>{clearInterval(iv);$('timer').classList.remove('fin');$('clock').textContent='0:00'};
 all('[data-m]').forEach(b=>b.onclick=()=>{halt();try{ac??=new AudioContext();ac.resume()}catch{}end=Date.now()+b.dataset.m*6e4;tick();iv=setInterval(tick,250)});
 $('stop').onclick=halt;
+
+// ---------- Sin zoom ----------
+// iOS ignora user-scalable=no, así que los gestos se cancelan también aquí.
+// Los controles se dejan aparte: touch-action ya evita su zoom y no deben perder toques.
+let lastTouch=0;
+document.addEventListener('touchend',e=>{const t=Date.now();if(t-lastTouch<350&&!e.target.closest('button,a,label,summary,input,select'))e.preventDefault();lastTouch=t},{passive:false});
+['gesturestart','gesturechange','gestureend'].forEach(t=>document.addEventListener(t,e=>e.preventDefault(),{passive:false}));
+document.addEventListener('touchmove',e=>{if(e.touches.length>1)e.preventDefault()},{passive:false});
+document.addEventListener('dblclick',e=>e.preventDefault());
 })();

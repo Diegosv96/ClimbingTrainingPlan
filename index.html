@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Training</title>
 <meta name="claude:search" content="Plan semanal interactivo de entrenamiento de escalada en bloques de 8 semanas, adaptable a cada persona. Se cambia de día con una barra de presas de colores, se marcan ejercicios, se guarda cada día, se avanza o retrocede por semanas, se introducen objetivo, peso, lastres y fecha, se cronometra el descanso y se guarda el progreso. Incluye guías desplegables. También: rutina de rocódromo, climbing training tracker.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap">
@@ -14,7 +14,7 @@
 <link rel="icon" href="icon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="stylesheet" href="styles.css?v=4">
+<link rel="stylesheet" href="styles.css?v=5">
 </head>
 <body>
 
@@ -35,7 +35,7 @@
 
 <main class="in" id="main">
 <div id="plan">
-<p id="swap" class="cue" hidden><strong>Semana adaptada:</strong> escalaste fuerte el domingo. La sesión del lunes pasa al martes, y el lunes y el miércoles descansas. <a href="#domingo">Cambiar en el domingo</a></p>
+<p id="swap" class="cue" hidden><strong>Semana adaptada:</strong> escalaste el domingo. La sesión del lunes pasa al martes, y el lunes y el miércoles descansas. <a href="#domingo">Cambiar en el domingo</a></p>
 <p id="tip" class="cue" hidden></p>
 <p id="future" class="cue" hidden>Esta semana aún no ha llegado: puedes consultarla, pero no marcarla.</p>
 
@@ -61,7 +61,7 @@
 <p class="cue"><strong>Objetivo:</strong> 2 salidas al mes, al menos 1 de deportiva.</p></div></section>
 
 <section class="day" id="domingo" role="tabpanel" aria-labelledby="t-domingo"><h2><b>Domingo: descanso o escalada fácil</b></h2><div class="body">
-<ul class="ex plain"><li>He escalado fuerte este domingo</li></ul>
+<ul class="ex plain"><li>He escalado este domingo</li></ul>
 <p id="fuerte-txt" class="cue" aria-live="polite"></p></div></section>
 
 <div class="head"><h2>Guías</h2><button id="all" aria-label="Abrir todo" title="Abrir todo"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="o" d="M6 5l6 6 6-6M6 13l6 6 6-6"/><path class="c" d="M6 11l6-6 6 6M6 19l6-6 6 6"/></svg></button></div>
@@ -135,6 +135,6 @@
 <button data-m="2">2 min</button><button data-m="3">3 min</button><button data-m="5">5 min</button><button id="stop">Parar</button>
 </div></div>
 
-<script src="app.js?v=4"></script>
+<script src="app.js?v=5"></script>
 </body>
 </html>

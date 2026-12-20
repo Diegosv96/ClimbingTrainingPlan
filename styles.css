@@ -144,3 +144,25 @@ dialog{max-height:calc(100% - var(--top) - 24px)}
 .prog{margin-top:8px}
 #tip{display:block}
 }
+
+/* Sin zoom al tocar varias veces */
+*{touch-action:manipulation}
+.step,.step *{user-select:none;-webkit-user-select:none}
+/* Más aire bajo la barra de estado: iOS difumina un poco por debajo de ella */
+:root{--strip:calc(var(--top) + 4px)}
+header{padding-top:calc(26px + var(--top))}
+#timer{border-top:4px solid #075766}
+@media(display-mode:standalone){:root{--strip:calc(var(--top) + 14px)}}
+body::before{height:var(--strip)}
+nav{top:var(--strip)}
+html{scroll-padding-top:calc(88px + var(--strip))}
+@media(max-width:600px){
+/* Contador de kg pequeño, con zona de toque más grande que el botón */
+.step{gap:6px 4px;padding:0 0 8px 36px}
+.step button{position:relative;width:32px;height:32px;min-height:0;border-radius:8px;font-size:19px}
+.step button::after{content:"";position:absolute;inset:-8px -7px}
+.step output{min-width:84px;font-size:15px}
+.step small{font-size:13px}
+.ex li:has(.step)>label{padding-bottom:5px}
+.ex li:not([data-kg=lastre]) .step small{display:none}
+}
