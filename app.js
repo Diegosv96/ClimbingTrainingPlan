@@ -41,6 +41,7 @@ const cost=(a,b,f=.5)=>G.slice(G.indexOf(a),G.indexOf(b)+1).reduce((t,g,i)=>t+ST
 const span=w=>{if(w<14)return`${Math.max(1,Math.round(w))} semanas`;const m=Math.round(w/4.35);if(m<22)return m+' meses';const y=Math.round(m/6)/2;return num(y)+' años'};
 const month=t=>date(t).toLocaleDateString('es-ES',{month:'long',year:'numeric'});
 const rebase=(d,f)=>({d,f,x:0});
+if(S.proy&&S.obj&&!S.ini)S.ini=cur;
 if(S.proy&&S.ini&&!S.base)S.base=rebase(sunday(S.ini),.5);
 // Hitos desde el proyecto actual hasta el objetivo. Si el primero va con retraso, los demás se mueven.
 const path=()=>{if(!S.proy||!S.obj||!S.base||S.done)return null;const a=G.indexOf(S.proy),b=G.indexOf(S.obj);if(a<0||b<a)return null;
@@ -199,7 +200,7 @@ const commit=mode=>{const was=S,v=k=>$(k).value;S={...S,...Object.fromEntries(DA
 const after=()=>{if(DATA.some(k=>S[k]!=null&&S[k]!==''))dlg.close();else{open('mis')}};
 const changed=()=>['proy','obj','ini'].some(k=>$(k).value!==(k==='ini'&&S.free?'':S[k]??''));
 $('form').onsubmit=e=>{e.preventDefault();
-  if(!$('p-mis').hidden){commit(changed()&&valid()?'plan':'');if(planned())dlg.close();else open('plan');return}
+  if(!$('p-mis').hidden){commit(changed()&&valid()?'plan':'');dlg.close();return}
   if(valid()){commit('plan');after()}
   else{if(!$('proy').value||!$('obj').value)$('est').innerHTML='Elige tu proyecto actual y tu objetivo, o continúa sin plan.';$('est').hidden=false}};
 $('free').onclick=()=>{commit('free');after()};
@@ -207,7 +208,9 @@ $('edit').onclick=()=>open();
 $('x').onclick=()=>dlg.close();
 dlg.onclick=e=>{if(e.target===dlg)dlg.close()};
 const ask=on=>{$('sure').hidden=!on;$('reset').hidden=on;if(on)$('sure').scrollIntoView({block:'end'})};
-$('reset').onclick=()=>ask(true);$('no').onclick=()=>ask(false);dlg.addEventListener('close',()=>ask(false));
+$('reset').onclick=()=>ask(true);$('no').onclick=()=>ask(false);
+// Cerrar sin haber elegido equivale a continuar sin plan (lo escrito sin guardar se descarta)
+dlg.addEventListener('close',()=>{ask(false);if(!planned()){fill();commit('free')}});
 $('yes').onclick=()=>{try{Object.keys(localStorage).filter(k=>k.startsWith('escalada-')).forEach(k=>localStorage.removeItem(k))}catch{}
   S={};W={};view=cur;pick(new Date().getDay());render();ask(false);scrollTo(0,0);open()};
 
