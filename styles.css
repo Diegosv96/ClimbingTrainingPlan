@@ -123,3 +123,24 @@ main#main{padding-top:16px;gap:28px}h2{font-size:23px}
 #timer .in{padding-block:6px}#timer output{font-size:24px}
 }
 html{scroll-padding-top:84px}
+
+/* iPhone: barra de estado azul y sin difuminar.
+   iOS la pinta con el fondo del documento, así que html lleva el azul, body queda
+   transparente y una capa fija pinta el fondo de la página. La franja fija que toca
+   el borde superior evita que se difumine el contenido al hacer scroll. */
+:root{--top:env(safe-area-inset-top,0px);--bottom:env(safe-area-inset-bottom,0px)}
+html{background:var(--wall);scroll-padding-top:calc(92px + var(--top))}
+body{background:transparent;padding-bottom:calc(88px + var(--bottom))}
+body::before{content:"";position:fixed;z-index:4;inset:0 0 auto;height:max(var(--top),4px);background:var(--wall);pointer-events:none}
+body::after{content:"";position:fixed;z-index:-1;inset:0;background:var(--bg);pointer-events:none}
+header{padding-top:calc(14px + var(--top))}
+nav{top:max(var(--top),4px)}
+#timer{padding-bottom:max(12px,calc(var(--bottom) + 4px))}
+dialog{max-height:calc(100% - var(--top) - 24px)}
+#tip{display:none;margin-bottom:16px}
+@media(max-width:600px){
+#now,#prog{display:none}
+.info{min-height:0}.info:has(#today:not([hidden])){justify-content:flex-end;padding-top:8px}
+.prog{margin-top:8px}
+#tip{display:block}
+}
