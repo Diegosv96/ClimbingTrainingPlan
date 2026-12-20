@@ -187,30 +187,37 @@ const fill=()=>{F.forEach(i=>{$(i).value=i==='ini'&&S.free?'':S[i]??'';if($(i).s
 const guess=()=>{const h=estimate($('proy').value,$('obj').value);$('est').innerHTML=h;$('est').hidden=!h};
 $('proy').onchange=$('obj').onchange=guess;
 const valid=()=>{const a=G.indexOf($('proy').value),b=G.indexOf($('obj').value);return a>=0&&b>=a};
-const open=t=>{fill();tab(t||'plan');if(!dlg.open){$('help').open=false;dlg.showModal()}dlg.scrollTop=0};
+const open=t=>{fill();warn('');tab(t||'plan');if(!dlg.open){$('help').open=false;dlg.showModal()}dlg.scrollTop=0};
 // Guarda siempre los datos; mode: 'plan' = con objetivo, 'free' = sin límite ni objetivo, '' = sin tocar el plan
-const commit=mode=>{const was=S,v=k=>$(k).value;S={...S,...Object.fromEntries(DATA.map(k=>[k,v(k)]))};
-  if(mode==='free')S={...S,free:true,proy:'',obj:'',base:null,done:false,ini:S.ini||cur};
+const commit=mode=>{const v=k=>$(k).value;S={...S,...Object.fromEntries(DATA.map(k=>[k,v(k)]))};
+  if(mode==='free')S={...S,free:true,proy:'',obj:'',base:null,log:[],done:false,ini:S.ini||cur};
   if(mode==='plan'){S={...S,free:false,proy:v('proy'),obj:v('obj'),ini:v('ini')||cur};
-    if(S.proy!==was.proy||!S.base)S.base=rebase(was.base?cur:sunday(S.ini),.5);
-    else if(was.ini&&S.base.d===sunday(was.ini))S.base={...S.base,d:sunday(S.ini)};
-    if(S.obj!==was.obj||S.proy!==was.proy)S.done=false}
+    S.base=rebase(sunday(S.ini),.5);S.log=[];S.done=false}
   save();view=cur;remember();render()};
 // Tras crear el plan por primera vez se pasa a Mis datos, si aún están vacíos
 const after=()=>{if(DATA.some(k=>S[k]!=null&&S[k]!==''))dlg.close();else{open('mis')}};
 const changed=()=>['proy','obj','ini'].some(k=>$(k).value!==(k==='ini'&&S.free?'':S[k]??''));
-$('form').onsubmit=e=>{e.preventDefault();
-  if(!$('p-mis').hidden){commit(changed()&&valid()?'plan':'');dlg.close();return}
-  if(valid()){commit('plan');after()}
-  else{if(!$('proy').value||!$('obj').value)$('est').innerHTML='Elige tu proyecto actual y tu objetivo, o continúa sin plan.';$('est').hidden=false}};
-$('free').onclick=()=>{commit('free');after()};
+const exists=()=>!!(S.proy&&S.obj&&!S.free);
+// Si ya hay un plan, crear otro o quitarlo pide confirmación antes de borrarlo
+let want='';
+const warn=mode=>{want=mode;$('warn').hidden=!mode;$('plan-btns').hidden=!!mode;if(!mode)return;
+  const ini=$('ini').value||cur;
+  $('warn-t').innerHTML=`<strong>Se reseteará tu plan actual de ${S.proy} a ${S.obj}.</strong> Perderás sus fechas y los grados que hayas marcado. `+(mode==='plan'?`El nuevo, de ${$('proy').value} a ${$('obj').value}, empieza el ${short(ini)}.`:'Seguirás entrenando sin límite de semanas ni objetivo.')+' Tus kg y los días entrenados se conservan.';
+  $('warn').scrollIntoView({block:'end'})};
+$('warn-no').onclick=()=>warn('');$('warn-yes').onclick=()=>{commit(want);dlg.close()};
+['proy','obj','ini'].forEach(k=>$(k).addEventListener('change',()=>warn('')));
+$('form').onsubmit=e=>{e.preventDefault();const edited=changed()&&valid();
+  if(!$('p-mis').hidden){if(exists()&&edited){commit('');tab('plan');warn('plan');return}commit(edited?'plan':'');dlg.close();return}
+  if(!valid()){if(!$('proy').value||!$('obj').value)$('est').innerHTML='Elige tu proyecto actual y tu objetivo, o continúa sin plan.';$('est').hidden=false;return}
+  if(!exists()){commit('plan');after()}else if(edited)warn('plan');else dlg.close()};
+$('free').onclick=()=>{if(exists())warn('free');else{commit('free');after()}};
 $('edit').onclick=()=>open();
 $('x').onclick=()=>dlg.close();
 dlg.onclick=e=>{if(e.target===dlg)dlg.close()};
 const ask=on=>{$('sure').hidden=!on;$('reset').hidden=on;if(on)$('sure').scrollIntoView({block:'end'})};
 $('reset').onclick=()=>ask(true);$('no').onclick=()=>ask(false);
 // Cerrar sin haber elegido equivale a continuar sin plan (lo escrito sin guardar se descarta)
-dlg.addEventListener('close',()=>{ask(false);if(!planned()){fill();commit('free')}});
+dlg.addEventListener('close',()=>{ask(false);warn('');if(!planned()){fill();commit('free')}});
 $('yes').onclick=()=>{try{Object.keys(localStorage).filter(k=>k.startsWith('escalada-')).forEach(k=>localStorage.removeItem(k))}catch{}
   S={};W={};view=cur;pick(new Date().getDay());render();ask(false);scrollTo(0,0);open()};
 

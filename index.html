@@ -14,7 +14,7 @@
 <link rel="icon" href="icon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="stylesheet" href="styles.css?v=20">
+<link rel="stylesheet" href="styles.css?v=21">
 </head>
 <body>
 
@@ -126,8 +126,10 @@
 <div class="notes"><p class="note">Si no pones fecha, el plan empieza esta semana.</p>
 <p class="note" id="free-n">Sin plan entrenas sin límite de semanas ni objetivo de grado. Puedes crear uno cuando quieras.</p>
 </div>
-<div class="foot"><button class="go">Guardar plan</button>
+<div class="foot" id="plan-btns"><button class="go">Crear plan</button>
 <button type="button" id="free">Continuar sin plan</button></div>
+<div id="warn" class="cue danger foot" role="alert" hidden><p id="warn-t"></p>
+<div class="two"><button type="button" id="warn-no">Cancelar</button><button type="button" class="red" id="warn-yes">Aceptar</button></div></div>
 </section>
 <section id="p-mis" role="tabpanel" aria-labelledby="s-mis" hidden>
 <details class="cue help" id="help"><summary><b>¿Cuántos kg pongo?</b></summary><div class="why">
@@ -144,8 +146,8 @@
 <p class="note">Todo es opcional y se guarda solo en este navegador.</p>
 <div class="foot"><button class="go">Guardar mis datos</button>
 <button type="button" id="reset">Resetear todo</button>
-<div id="sure" class="cue" hidden><p><strong>¿Borrar todo?</strong> Se borran tus datos, los kg y el progreso de todas las semanas. No se puede deshacer.</p>
-<div class="two"><button type="button" id="no">Cancelar</button><button type="button" id="yes">Sí, borrar todo</button></div></div></div>
+<div id="sure" class="cue danger" role="alert" hidden><p><strong>¿Borrar todo?</strong> También se borra tu plan: proyecto, objetivo, fechas y grados encadenados. Además, tu peso, los kg y el progreso de todas las semanas. No se puede deshacer.</p>
+<div class="two"><button type="button" id="no">Cancelar</button><button type="button" class="red" id="yes">Sí, borrar todo</button></div></div></div>
 </section>
 </div>
 </form></dialog>
@@ -155,6 +157,6 @@
 <button data-m="2">2 min</button><button data-m="3">3 min</button><button data-m="5">5 min</button><button id="stop">Reset</button>
 </div></div>
 
-<script src="app.js?v=20"></script>
+<script src="app.js?v=21"></script>
 </body>
 </html>
