@@ -39,7 +39,7 @@ const daysY=()=>document.querySelector('header').offsetHeight-(parseFloat(getCom
 const toTop=()=>{const y=daysY();if(scrollY>y)scrollTo(0,y)};
 $('tabs').onclick=e=>{const b=e.target.closest('button');if(b){pick(D.findIndex(d=>'t-'+d[0]===b.id));toTop()}};
 $('tabs').onkeydown=e=>{const m={ArrowRight:(sel+1)%7,ArrowLeft:(sel+6)%7,Home:0,End:6}[e.key];if(m!=null){e.preventDefault();pick(m);$('t-'+D[m][0]).focus()}};
-const go=id=>{const i=D.findIndex(d=>d[0]===id),d=$(id);if(i>=0){pick(i);toTop()}else if(d?.tagName==='DETAILS'){d.open=true;d.scrollIntoView()}};
+const go=id=>{const i=D.findIndex(d=>d[0]===id),d=$(id);if(i>=0){pick(i);toTop()}else if(d?.tagName==='DETAILS'){d.open=true;document.body.classList.add('up');d.scrollIntoView()}};
 addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a){e.preventDefault();go(a.getAttribute('href').slice(1))}});
 addEventListener('hashchange',()=>go(location.hash.slice(1)));
 
@@ -143,17 +143,27 @@ $('yes').onclick=()=>{try{Object.keys(localStorage).filter(k=>k.startsWith('esca
   S={};W={};view=cur;fill();pick(new Date().getDay());render();$('datos').close();scrollTo(0,0)};
 
 pick(new Date().getDay());render();
-// En el móvil se abre con los días arriba. Sin datos guardados se deja ver Mis datos.
-const phone=matchMedia('(max-width:600px)');
-const head=()=>document.documentElement.style.setProperty('--head',daysY()+'px');
-head();addEventListener('resize',head);
+// ---------- Cabecera plegable (móvil) ----------
+// Plegada, la página empieza en la barra de días. Un gesto la abre o la cierra y se
+// gasta en eso; para seguir desplazándose hace falta otro.
+const phone=matchMedia('(max-width:600px)'),body=document.body;
+const fold=on=>body.classList.toggle('up',on),folded=()=>body.classList.contains('up');
+history.scrollRestoration='manual';
+fold(F.some(k=>S[k])); // sin datos guardados se deja ver Mis datos
+body.offsetHeight;body.classList.add('ready'); // sin animación al abrir
+let touch=null;
+// dir: 1 = bajar por la página, -1 = subir
+const takes=dir=>phone.matches&&scrollY<=2&&(folded()?dir<0:dir>0);
+addEventListener('touchstart',e=>{const t=e.touches[0];touch=e.touches.length===1&&!e.target.closest('dialog')?{x:t.clientX,y:t.clientY,mode:''}:null},{passive:true});
+addEventListener('touchmove',e=>{if(!touch)return;const t=e.touches[0],dx=t.clientX-touch.x,dy=touch.y-t.clientY;
+  if(!touch.mode){if(!dx&&!dy)return;touch.mode=Math.abs(dy)>Math.abs(dx)&&takes(Math.sign(dy))?'fold':'scroll';touch.to=!folded()}
+  if(touch.mode==='fold'){if(e.cancelable)e.preventDefault();if(Math.abs(dy)>12)fold(touch.to)}},{passive:false});
+let quiet=0;
+addEventListener('wheel',e=>{if(e.target.closest('dialog')||e.ctrlKey)return;const now=Date.now();
+  if(now<quiet){e.preventDefault();quiet=Math.max(quiet,now+120)}
+  else if(e.deltaY&&takes(Math.sign(e.deltaY))){e.preventDefault();fold(!folded());quiet=now+350}},{passive:false});
+document.querySelector('header').addEventListener('focusin',e=>{if(e.target.matches(':focus-visible'))fold(false)});
 if(location.hash)go(location.hash.slice(1));
-else if(phone.matches&&F.some(k=>S[k])){
-  history.scrollRestoration='manual';
-  let free=true;['touchstart','wheel','keydown'].forEach(t=>addEventListener(t,()=>free=false,{once:true,passive:true}));
-  const land=()=>{if(free){head();scrollTo(0,daysY())}};
-  land();addEventListener('load',()=>{land();setTimeout(land,150)});
-}
 // si la app se queda abierta y cambia el día, se recarga
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&iso(new Date())!==today)location.reload()});
 
