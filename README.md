@@ -21,3 +21,5 @@ Los datos que introduces se guardan solo en tu navegador.
 ## Publicarla con GitHub Pages
 
 En el repo: Settings → Pages → Deploy from a branch → `main`, carpeta `/ (root)`.
+
+Al cambiar `styles.css` o `app.js`, sube el número de `?v=` en `index.html` para que los navegadores no usen la copia antigua.
