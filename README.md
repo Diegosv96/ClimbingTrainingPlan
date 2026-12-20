@@ -1,4 +1,4 @@
-# Plan de escalada
+# Training
 
 Web interactiva con un plan semanal de entrenamiento de escalada, en bloques de 8 semanas.
 

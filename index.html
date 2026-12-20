@@ -3,25 +3,32 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Plan de escalada</title>
+<title>Training</title>
 <meta name="claude:search" content="Plan semanal interactivo de entrenamiento de escalada en bloques de 8 semanas, adaptable a cada persona. Se cambia de día con una barra de presas de colores, se marcan ejercicios, se guarda cada día, se avanza o retrocede por semanas, se introducen objetivo, peso, lastres y fecha, se cronometra el descanso y se guarda el progreso. Incluye guías desplegables. También: rutina de rocódromo, climbing training tracker.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="styles.css?v=2">
+<meta name="theme-color" content="#0a7283">
+<meta name="apple-mobile-web-app-title" content="Training">
+<meta name="application-name" content="Training">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="icon" href="icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="styles.css?v=3">
 </head>
 <body>
 
 <header><div class="in">
-<h1>Plan de escalada</h1>
-<p>Tres sesiones de rocódromo entre semana y roca el sábado, en bloques de 8 semanas.</p>
-<p id="now"></p>
+<h1>Training</h1>
+<div class="line">
+<button id="edit" aria-label="Mis datos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="3"/><circle cx="8" cy="17" r="3"/></svg><span>Mis datos</span></button>
 <div class="week" role="group" aria-label="Semana">
 <button id="prev" aria-label="Semana anterior">‹</button>
 <p aria-live="polite"><strong id="wname"></strong><span id="wdates"></span></p>
 <button id="next" aria-label="Semana siguiente">›</button>
 </div>
-<div class="prog"><i><b id="bar"></b></i><span id="prog"></span></div>
-<button id="today" hidden>Volver a esta semana</button>
-<button id="edit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="3"/><circle cx="8" cy="17" r="3"/></svg><span>Mis datos</span></button>
+</div>
+<div class="line info"><p id="now"></p><button id="today" hidden>Ir a hoy</button><span id="prog"></span></div>
+<div class="prog"><b id="bar"></b></div>
 </div></header>
 <nav aria-label="Días de la semana"><div class="in" id="tabs" role="tablist"></div></nav>
 
@@ -63,7 +70,7 @@
 
 <details id="flexibilidad" style="--c:#39a9e0"><summary><i></i><b>Flexibilidad</b><small>8–10 min</small></summary><div class="body">
 <p>Miércoles y jueves, al acabar de entrenar.</p>
-<ol><li><strong>Rana:</strong> 2 × 45 s</li><li><strong>Isquios:</strong> 2 × 45 s por pierna</li><li><strong>Paloma o figura de 4:</strong> 2 × 45 s por lado</li><li><strong>Rodilla al pecho sin manos:</strong> 2 × 8 por pierna, aguantando 3 s arriba</li></ol>
+<ol><li><strong>Rana:</strong> 2 × 45 s</li><li><strong>Isquios:</strong> 2 × 45 s por pierna</li><li><strong>Paloma o figura de 4:</strong> 2 × 45 s por lado</li><li><strong>Rodilla al pecho:</strong> 2 × 8 por pierna, aguantando 3 s arriba</li></ol>
 <ul><li>Tensión suave, nunca dolor</li><li>Sin estiramientos largos antes de los hangs o el panel</li><li>Si vas justo de tiempo, hazla en casa otro día</li></ul></div></details>
 
 <details id="tecnica" style="--c:#f2b705"><summary><i></i><b>Técnica</b></summary><div class="body">
@@ -126,6 +133,6 @@
 <button data-m="2">2 min</button><button data-m="3">3 min</button><button data-m="5">5 min</button><button id="stop">Parar</button>
 </div></div>
 
-<script src="app.js?v=2"></script>
+<script src="app.js?v=3"></script>
 </body>
 </html>

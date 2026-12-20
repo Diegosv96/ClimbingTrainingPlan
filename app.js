@@ -97,9 +97,9 @@ const render=()=>{
   const w=wk(),hard=!!w.hard,f=first(),n=f?weeks(f,view)+1:0,inBlock=n>=1&&n<=8,x=load();
   // cabecera
   $('wname').textContent=inBlock?`Semana ${n} de 8`:view===cur?'Esta semana':n>8?'Después del bloque':n<1&&f?'Antes del bloque':'Semana';
-  $('wdates').textContent=short(view)+' – '+short(plus(view,6))+(view===cur&&inBlock?' · actual':'');
+  $('wdates').textContent=short(view)+' – '+short(plus(view,6));
   const[a,b]=range();$('prev').disabled=view<=a;$('next').disabled=view>=b;$('today').hidden=view===cur;
-  $('now').textContent=[S.obj&&'Objetivo: '+S.obj,inBlock?TXT[n][0].toUpperCase()+TXT[n].slice(1):n>8?'Bloque de 8 semanas terminado':''].filter(Boolean).join(' · ')||'Añade tu objetivo, tu peso y la fecha de inicio para adaptar el plan.';
+  $('now').textContent=[S.obj&&'Objetivo: '+S.obj,inBlock?TXT[n][0].toUpperCase()+TXT[n].slice(1):n>8?'Bloque de 8 semanas terminado':''].filter(Boolean).join(' · ')||'Rellena Mis datos para adaptar el plan';
   // orden de la semana según el domingo
   (hard?[rest[0],box[0],rest[1]]:box).forEach((nodes,i)=>{slot[names[i]].replaceChildren(...nodes);slot[names[i]].querySelector('.d').textContent=D[i+1][1];
     $('t-'+names[i]).querySelector('.k').setAttribute('fill',D[hard?[2,1,2][i]:i+1][3])});
@@ -118,7 +118,7 @@ const render=()=>{
     const bt=s.lastElementChild;bt.hidden=!c.length||future();bt.textContent=lk?'Modificar':'Guardar día';
     const saved=w.lock[id]===true&&c.length>0;t.classList.toggle('ok',saved);t.classList.toggle('now',isNow);
     t.setAttribute('aria-label',l+(isNow?', hoy':'')+(saved?', guardado':''))});
-  $('bar').style.width=tot?ok/tot*100+'%':0;$('prog').textContent=`${ok} de ${tot} completados`;
+  $('bar').style.width=tot?ok/tot*100+'%':0;$('prog').textContent=`${ok} de ${tot}`;$('prog').setAttribute('aria-label',`${ok} de ${tot} completados esta semana`);
   const one=f&&wk(f).kg.lastre!=null&&n>1?load(f):null;
   KG.forEach(k=>{const v=kg(k),e=row[k].querySelector('.step');
     e.querySelector('output').textContent=v===null?(past()?'Sin apuntar':'Elige kg'):k==='face'?num(v)+' kg':v===0?'Sin lastre':num(v,1)+' kg';
