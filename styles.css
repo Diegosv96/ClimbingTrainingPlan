@@ -176,3 +176,11 @@ header .line:first-of-type{margin-top:8px}.prog{margin-bottom:8px}
 }
 html{overflow-anchor:none}
 #timer{transition:background-color .2s}#timer.on{background:#1c7a3a;border-color:#12552a}#timer.fin{border-color:#c9a400}
+
+/* Título y descripción solo en pantallas grandes */
+.desc{display:none}
+@media(min-width:601px){
+h1{position:static;width:auto;height:auto;overflow:visible;clip-path:none;font-size:clamp(32px,4.5vw,44px)}
+.desc{display:block;margin:8px 0 18px}
+header{padding-top:calc(24px + var(--top))}
+}
