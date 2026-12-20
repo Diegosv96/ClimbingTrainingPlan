@@ -1,10 +1,11 @@
-# Training
+# Grade
 
 Web interactiva con un plan semanal de entrenamiento de escalada, en bloques de 8 semanas.
 
 - Barra de navegación para cambiar de día
 - Semanas de domingo a sábado, con botones para ver las anteriores y las siguientes
 - Ejercicios con casilla y botón para guardar el día y evitar cambios sin querer
+- Semanas estimadas hasta el objetivo según el grado, en bloques de 8, con avisos de qué grado tocaría encadenar
 - Objetivo, proyecto, peso, lastres y fecha de inicio a medida, en un panel que se abre solo cuando hace falta
 - Contador de kg en hangs, dominadas, fondos y face pulls, y cálculo de la carga de los suaves
 - Si escalas fuerte el domingo, esa misma semana se adapta sola

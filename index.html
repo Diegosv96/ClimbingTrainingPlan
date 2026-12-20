@@ -3,18 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>Training</title>
-<meta name="claude:search" content="Plan semanal interactivo de entrenamiento de escalada en bloques de 8 semanas, adaptable a cada persona. Se cambia de día con una barra de presas de colores, se marcan ejercicios, se guarda cada día, se avanza o retrocede por semanas, se introducen objetivo, peso, lastres y fecha, se cronometra el descanso y se guarda el progreso. Incluye guías desplegables. También: rutina de rocódromo, climbing training tracker.">
+<title>Grade</title>
+<meta name="claude:search" content="Plan interactivo de entrenamiento de escalada. Se elige el proyecto actual y el objetivo, y calcula las semanas estimadas en bloques de 8, con avisos de qué grado tocaría encadenar en cada momento. Barra de días con presas de colores, ejercicios con casilla, contadores de kg, cronómetro y guías. También: rutina de rocódromo, climbing grade progression tracker.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap">
 <meta name="theme-color" content="#0a7283" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0a4f5c" media="(prefers-color-scheme: dark)">
-<meta name="apple-mobile-web-app-title" content="Training">
-<meta name="application-name" content="Training">
+<meta name="apple-mobile-web-app-title" content="Grade">
+<meta name="application-name" content="Grade">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="icon" href="icon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="stylesheet" href="styles.css?v=14">
+<link rel="stylesheet" href="styles.css?v=15">
 </head>
 <body>
 
@@ -37,6 +37,7 @@
 <main class="in" id="main">
 <div id="plan">
 <p id="swap" class="cue" hidden><strong>Semana adaptada:</strong> escalaste fuerte el domingo. La sesión del lunes pasa al martes, y el lunes y el miércoles descansas. <a href="#domingo">Cambiar en el domingo</a></p>
+<div id="goal" class="cue" hidden></div>
 <p id="tip" class="cue" hidden></p>
 <p id="future" class="cue" hidden>Esta semana aún no ha llegado: puedes consultarla, pero no marcarla.</p>
 
@@ -66,6 +67,8 @@
 <p id="fuerte-txt" class="cue" aria-live="polite"></p></div></section>
 
 <div class="head"><h2>Guías</h2><button id="all" aria-label="Abrir todo" title="Abrir todo"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="o" d="M6 5l6 6 6-6M6 13l6 6 6-6"/><path class="c" d="M6 11l6-6 6 6M6 19l6-6 6 6"/></svg></button></div>
+
+<details id="camino" style="--c:#ff7a3d"><summary><i></i><b id="camino-t">Mi camino</b><small id="camino-s"></small></summary><div class="body" id="camino-b"></div></details>
 
 <details id="calentamiento" style="--c:#e8413c"><summary><i></i><b>Calentamiento</b><small>20 min</small></summary><div class="body">
 <ol><li><strong>Entrar en calor (3 min):</strong> cinta, bici, remo o comba, suave</li><li><strong>Movilidad (4 min):</strong> círculos de hombros y muñecas, cadera, y 2 × 8 dominadas escapulares</li><li><strong>Bloques (7 min):</strong> 4–5, de muy fácil a medio</li><li><strong>Dedos (6 min):</strong> regleta de 20 mm con los pies apoyados, 3 × 10 s al 30, 50 y 70 % de esfuerzo</li></ol>
@@ -100,8 +103,8 @@
 <h3>Después de cada vía</h3>
 <p>Apunta una respuesta: ¿me paró la fuerza, la técnica o la cabeza?</p></div></details>
 
-<details id="progresion" style="--c:#2fb457"><summary><i></i><b>Progresión</b><small>8 semanas</small></summary><div class="body">
-<ul><li><strong>Semanas 1–3:</strong> +1–2 kg en hangs si los 5 salen limpios</li><li><strong>Semana 4:</strong> mitad de volumen, sin proyectos</li><li><strong>Semanas 5–7:</strong> seguir subiendo</li><li><strong>Semana 8:</strong> mitad de series, sin proyectos. El jueves, en vez de la sesión normal, test: el máximo peso que aguantas 10 s con 2–3 s de margen, comparado con la semana 1</li><li><strong>Proyectos de panel:</strong> repetir hasta encadenar, 2–3 semanas como máximo</li><li><strong>Densidad:</strong> pasar a 5 rondas, luego a 2 min de descanso, luego a un circuito más duro</li><li><strong>Gimnasio:</strong> +2,5 kg la semana siguiente si completas todas las series y en la última podrías hacer 2–3 repeticiones más</li></ul></div></details>
+<details id="progresion" style="--c:#2fb457"><summary><i></i><b>Progresión</b><small>cada 8 semanas</small></summary><div class="body">
+<ul><li><strong>Semanas 1–3:</strong> +1–2 kg en hangs si los 5 salen limpios</li><li><strong>Semana 4:</strong> mitad de volumen, sin proyectos</li><li><strong>Semanas 5–7:</strong> seguir subiendo</li><li><strong>Semana 8:</strong> mitad de series, sin proyectos. El jueves, en vez de la sesión normal, test: el máximo peso que aguantas 10 s con 2–3 s de margen, comparado con la primera semana del bloque</li><li><strong>Proyectos de panel:</strong> repetir hasta encadenar, 2–3 semanas como máximo</li><li><strong>Densidad:</strong> pasar a 5 rondas, luego a 2 min de descanso, luego a un circuito más duro</li><li><strong>Gimnasio:</strong> +2,5 kg la semana siguiente si completas todas las series y en la última podrías hacer 2–3 repeticiones más</li></ul></div></details>
 
 <details id="reglas" style="--c:#e8413c"><summary><i></i><b>Reglas</b></summary><div class="body">
 <ul><li><strong>Nivel:</strong> es un plan para quien ya escala con regularidad. Si estás empezando, cambia los hangs y el panel por bloque fácil</li><li><strong>Semana con solo 2 días:</strong> lunes igual. Miércoles sin gimnasio y con 3 vías de técnica después de calentar</li><li><strong>Menos de 6 h de sueño:</strong> sin hangs fuertes ni proyectos de panel</li><li><strong>Dolor agudo o en un solo dedo:</strong> parar la sesión</li><li><strong>Hora límite:</strong> acaba a tiempo para dormir bien. Si entrenas de noche, acorta la sesión antes que el sueño</li></ul></div></details>
@@ -115,14 +118,15 @@
 <ul><li><strong>Hangs:</strong> aguantas los 10 s y podrías seguir 2–3 s más.</li><li><strong>Dominadas, fondos y face pulls:</strong> acabas la última serie y podrías hacer 2–3 repeticiones más.</li></ul>
 <p>El lastre es solo lo que añades a tu cuerpo: 0 si no llevas nada, en negativo si una polea te quita peso.</p></div>
 <div class="two">
-<label>Objetivo<select id="obj"><option value="">Sin elegir</option><option>5a</option><option>5b</option><option>5c</option><option>6a</option><option>6a+</option><option>6b</option><option>6b+</option><option>6c</option><option>6c+</option><option>7a</option><option>7a+</option><option>7b</option><option>7b+</option><option>7c</option><option>7c+</option><option>8a</option><option>8a+</option><option>8b</option><option>8b+</option><option>8c</option><option>8c+</option><option>9a</option></select></label>
-<label>Proyecto en roca<select id="proy"><option value="">Sin elegir</option><option>5a</option><option>5b</option><option>5c</option><option>6a</option><option>6a+</option><option>6b</option><option>6b+</option><option>6c</option><option>6c+</option><option>7a</option><option>7a+</option><option>7b</option><option>7b+</option><option>7c</option><option>7c+</option><option>8a</option><option>8a+</option><option>8b</option><option>8b+</option><option>8c</option><option>8c+</option><option>9a</option></select></label>
+<label>Proyecto actual en roca<select id="proy"></select></label>
+<label>Objetivo<select id="obj"></select></label>
+<div id="est" class="cue" aria-live="polite" hidden></div>
 <label>Tu peso (kg)<input id="peso" type="number" inputmode="decimal" step="0.5" min="30" max="200"></label>
 <label>Lastre hangs, lunes (kg)<input id="lastre" type="number" inputmode="decimal" step="0.5" min="-100" max="150"></label>
 <label>Lastre dominadas (kg)<input id="dom" type="number" inputmode="decimal" step="0.5" min="-100" max="150"></label>
 <label>Lastre fondos (kg)<input id="fon" type="number" inputmode="decimal" step="0.5" min="-100" max="150"></label>
 <label>Peso face pulls (kg)<input id="face" type="number" inputmode="decimal" step="0.5" min="0" max="150"></label>
-<label>Inicio del bloque<input id="ini" type="date"></label>
+<label>Inicio del plan<input id="ini" type="date"></label>
 </div>
 <p class="note">Todo es opcional y se guarda solo en este navegador.</p>
 <button class="go">Guardar</button>
@@ -136,6 +140,6 @@
 <button data-m="2">2 min</button><button data-m="3">3 min</button><button data-m="5">5 min</button><button id="stop">Reset</button>
 </div></div>
 
-<script src="app.js?v=14"></script>
+<script src="app.js?v=15"></script>
 </body>
 </html>

@@ -29,6 +29,37 @@ const edit=f=>{f(W[view]??={on:{},lock:{},kg:{}});set('semanas',W)};
 const value=x=>{const n=parseFloat(x);return isFinite(n)?n:null};
 const past=()=>view<cur,future=()=>view>cur;
 
+// ---------- Grados y estimación ----------
+// Semanas orientativas para pasar del grado anterior a cada uno, entrenando con constancia.
+// Es una estimación propia: parte de medias de registros de 8a.nu (primer 7a a los 4-5 años,
+// 7b a los 6, 8a a los 8-9) y crece con el grado, porque esas medias solo cuentan a quien lo logra.
+const STEPS={'4a':4,'4b':4,'4c':5,'5a':5,'5b':6,'5c':8,'6a':10,'6a+':8,'6b':10,'6b+':12,'6c':14,'6c+':16,'7a':20,'7a+':24,'7b':28,'7b+':30,'7c':33,'7c+':37,'8a':42,'8a+':46,'8b':52,'8b+':58,'8c':66,'8c+':76,'9a':88,'9a+':104,'9b':124,'9b+':150,'9c':180};
+const G=Object.keys(STEPS);
+$('proy').innerHTML=$('obj').innerHTML='<option value="">Sin elegir</option>'+G.map(g=>`<option>${g}</option>`).join('');
+// f: parte que falta del proyecto actual (la mitad si ya estaba en marcha, entera si se acaba de empezar)
+const cost=(a,b,f=.5)=>G.slice(G.indexOf(a),G.indexOf(b)+1).reduce((t,g,i)=>t+STEPS[g]*(i?1:f),0);
+const span=w=>{if(w<14)return`${Math.max(1,Math.round(w))} semanas`;const m=Math.round(w/4.35);if(m<22)return m+' meses';const y=Math.round(m/6)/2;return num(y)+' años'};
+const month=t=>date(t).toLocaleDateString('es-ES',{month:'long',year:'numeric'});
+const rebase=(d,f)=>({d,f,x:0});
+if(S.proy&&S.ini&&!S.base)S.base=rebase(sunday(S.ini),.5);
+// Hitos desde el proyecto actual hasta el objetivo. Si el primero va con retraso, los demás se mueven.
+const path=()=>{if(!S.proy||!S.obj||!S.base||S.done)return null;const a=G.indexOf(S.proy),b=G.indexOf(S.obj);if(a<0||b<a)return null;
+  const B=S.base;let t=0;return G.slice(a,b+1).map((g,i)=>{t+=i?STEPS[g]:STEPS[g]*B.f+(B.x||0);const at=plus(B.d,(Math.max(1,Math.ceil(t))-1)*7);
+    if(!i)t=Math.max(t,weeks(B.d,cur)+1);return{g,at}})};
+const save=()=>set('datos',S);
+const sent=()=>{const{proy,base}=S;S.log=[...(S.log||[]),{g:proy,d:today,base}];
+  if(proy===S.obj)S.done=true;else{S.proy=G[G.indexOf(proy)+1];S.base=rebase(cur,1)}save();render()};
+const unsent=()=>{const l=S.log?.at(-1);if(!l)return;S.log=S.log.slice(0,-1);S.proy=l.g;S.base=l.base;S.done=false;save();render()};
+const later=()=>{S.base={...S.base,x:Math.ceil(weeks(S.base.d,cur)+1+4-STEPS[S.proy]*S.base.f)};save();render()};
+addEventListener('click',e=>{const k=e.target.closest('[data-g]')?.dataset.g;if(k)({sent,unsent,later})[k]()});
+const estimate=(p,o)=>{const a=G.indexOf(p),b=G.indexOf(o);if(a<0||b<0)return'';
+  if(b<a)return`<strong>${o} está por debajo de tu proyecto actual.</strong> Elige un objetivo igual o más alto.`;
+  const w=cost(p,o),n=Math.ceil(w/8);let h=`<strong>De ${p} a ${o}: unas ${n*8} semanas</strong> (${n} ${n>1?'bloques':'bloque'} de 8). Según la persona, entre ${span(w*.7)} y ${span(w*1.5)}.`;
+  if(w>104){let k=a;while(k<b&&cost(p,G[k+1])<=52)k++;h+=` Es un objetivo a largo plazo: en un año, ${k>a?G[k]:'consolidar '+p} es más realista.`}
+  if(b>=G.indexOf('7c'))h+=' A partir de 7c, tres días por semana suelen quedarse cortos.';
+  if(a<G.indexOf('6a'))h+=' En tu grado actual, escalar más te dará más que los hangs: hazlos muy suaves o cámbialos por bloque fácil.';
+  return h};
+
 // ---------- Días ----------
 const D=[['domingo','Domingo','Dom','#b9cbce'],['lunes','Lunes','Lun','#2fb457'],['martes','Martes','Mar','#b9cbce'],['miercoles','Miércoles','Mié','#ffd000'],['jueves','Jueves','Jue','#e07bea'],['viernes','Viernes','Vie','#b9cbce'],['sabado','Sábado','Sáb','#ff7a3d']];
 const hold='M-19 2C-20-12-6-17 6-14S21-4 18 6 4 16-6 14-18 12-19 2Z';
@@ -86,7 +117,9 @@ const load=(k=view)=>{const w=wk(k).kg,l=value(w.lastre)??(k<cur?null:value(S.la
 // ---------- Semanas ----------
 const TXT=['','apunta el peso de tus hangs','sube 1–2 kg si los 5 hangs salen limpios','sube 1–2 kg si los 5 hangs salen limpios','mitad de volumen, sin proyectos','sigue subiendo','sigue subiendo','sigue subiendo','descarga, y test el jueves'];
 const first=()=>S.ini?sunday(S.ini):null;
-const range=()=>{const f=first(),k=Object.keys(W).concat(cur,f||[]).sort();return[k[0],[f?plus(f,49):'',plus(cur,f?0:49)].sort().at(-1)]};
+// El plan dura los bloques de 8 semanas que hagan falta para el objetivo
+const total=()=>{const f=first();if(!f)return 0;const p=path(),g=p?weeks(f,p.at(-1).at)+1:0;return Math.max(1,Math.ceil(Math.max(g,weeks(f,cur)+1)/8))*8};
+const range=()=>{const f=first(),k=Object.keys(W).concat(cur,f||[]).sort();return[k[0],f?plus(f,(total()-1)*7):plus(cur,49)]};
 const move=n=>{const[a,b]=range(),t=plus(view,n*7);if(t>=a&&t<=b){view=t;render()}};
 $('prev').onclick=()=>move(-1);$('next').onclick=()=>move(1);
 $('today').onclick=()=>{view=cur;render()};
@@ -95,17 +128,30 @@ $('today').onclick=()=>{view=cur;render()};
 const names=['lunes','martes','miercoles'],box=names.map(i=>[...slot[i].childNodes]),rest=[0,1].map(()=>box[1].map(n=>n.cloneNode(true)));
 const put=(k,v)=>all(`[data-v="${k}"]`).forEach(e=>e.textContent=v);
 const short=t=>date(t).toLocaleDateString('es-ES',{day:'numeric',month:'short'});
+// Avisos de grado: qué tocaría encadenar en la semana que se está viendo, y el camino completo
+const goals=(P,N,T,block,n)=>{
+  const box=$('goal'),m=P?.[0],yes=m&&`<button type="button" class="go" data-g="sent">He encadenado ${m.g}</button>`;let h='';
+  if(S.done)h=view===cur?`<p><strong>¡Objetivo conseguido: ${S.obj}!</strong> Elige el siguiente en Mis datos.</p>`:'';
+  else if(P){const hit=P.filter(p=>p.at===view).at(-1),left=weeks(view,m.at),end=g=>g===S.obj?': es tu objetivo.':` para cumplir con tu objetivo de ${S.obj}.`;
+    if(view===cur&&left<=0)h=`<p><strong>A estas alturas ya deberías poder encadenar un ${m.g}</strong>${end(m.g)} ¿Lo has conseguido?</p><div class="acts">${yes}<button type="button" data-g="later">Todavía no</button></div>`;
+    else if(hit)h=`<p><strong>Esta semana ya deberías poder encadenar un ${hit.g}</strong>${end(hit.g)}</p>`;
+    else if(view===cur&&left<=2)h=`<p><strong>En ${left} ${left>1?'semanas':'semana'} deberías poder encadenar un ${m.g}.</strong> Pruébalo en roca este sábado.</p>`}
+  box.innerHTML=h;box.hidden=!h;
+  $('camino-t').textContent=S.obj?'Mi camino al '+S.obj:'Mi camino';$('camino-s').textContent=N>=1?`bloque ${block} de ${T/8}`:'';
+  const log=(S.log||[]).map(l=>`<li class="got"><strong>${l.g}</strong> encadenado · ${short(l.d)}</li>`).join(''),undo=S.log?.length?'<button type="button" data-g="unsent">Deshacer el último</button>':'';
+  $('camino-b').innerHTML=P||S.done?`<p>${S.done?'Objetivo conseguido.':estimate2(P)}</p><ol class="way">${log}${(P||[]).map((p,i)=>`<li><strong>${p.g}</strong> hacia ${month(p.at<cur?cur:p.at)}${i?'':' · proyecto actual'}</li>`).join('')}</ol><div class="acts">${P?yes:''}${undo}</div><p class="note">Fechas orientativas para quien entrena con constancia y sale a roca. Es una estimación propia a partir de <a href="https://www.alessandromasullo.com/blog/analysis-of-4-million-climbing-ascents/" target="_blank" rel="noopener">registros de 8a.nu</a>. Se recalculan cada vez que marcas un grado.</p>`:`<p>${S.proy&&S.obj&&!S.done?estimate(S.proy,S.obj):'Elige tu proyecto actual y tu objetivo en Mis datos para ver las semanas estimadas y los grados intermedios.'}</p>`};
+const estimate2=P=>{const w=Math.max(1,weeks(cur,P.at(-1).at)+1);return`Te ${w>1?'quedan unas':'queda'} <strong>${w} ${w>1?'semanas':'semana'}</strong> para el ${S.obj}, hacia ${month(P.at(-1).at<cur?cur:P.at(-1).at)}.`};
 const render=()=>{
-  const w=wk(),hard=!!w.hard,f=first(),n=f?weeks(f,view)+1:0,inBlock=n>=1&&n<=8,x=load();
+  const w=wk(),hard=!!w.hard,f=first(),N=f?weeks(f,view)+1:0,inBlock=N>=1,n=inBlock?(N-1)%8+1:0,T=total(),block=Math.ceil(N/8),P=path(),x=load();
   // cabecera
-  $('wname').textContent=inBlock?`Semana ${n} de 8`:view===cur?'Esta semana':n>8?'Después del bloque':n<1&&f?'Antes del bloque':'Semana';
+  $('wname').textContent=inBlock?`Semana ${N} de ${T}`:view===cur?'Esta semana':f?'Antes del plan':'Semana';
   $('wdates').textContent=short(view)+' – '+short(plus(view,6));
   const[a,b]=range();$('prev').disabled=view<=a;$('next').disabled=view>=b;$('today').hidden=view===cur;
-  $('now').textContent=[S.obj&&'Objetivo: '+S.obj,inBlock?TXT[n][0].toUpperCase()+TXT[n].slice(1):n>8?'Bloque de 8 semanas terminado':''].filter(Boolean).join(' · ')||'Rellena Mis datos para adaptar el plan';
+  $('now').textContent=[S.proy&&S.obj?`De ${S.proy} a ${S.obj}`:S.obj&&'Objetivo: '+S.obj,inBlock&&`Bloque ${block} de ${T/8}, semana ${n}: ${TXT[n]}`].filter(Boolean).join(' · ')||'Rellena Mis datos para adaptar el plan';
   // orden de la semana según el domingo
   (hard?[rest[0],box[0],rest[1]]:box).forEach((nodes,i)=>{slot[names[i]].replaceChildren(...nodes);slot[names[i]].querySelector('.d').textContent=D[i+1][1];
     $('t-'+names[i]).querySelector('.k').setAttribute('fill',D[hard?[2,1,2][i]:i+1][3])});
-  $('swap').hidden=!hard;$('tip').hidden=n!==4&&n!==8;$('tip').textContent=inBlock?TXT[n][0].toUpperCase()+TXT[n].slice(1)+'.':'';$('future').hidden=!future();
+  $('swap').hidden=!hard;$('tip').hidden=n!==4&&n!==8;$('tip').textContent=inBlock?`Semana ${n} del bloque: ${TXT[n]}.`:'';goals(P,N,T,block,n);$('future').hidden=!future();
   $('fuerte-txt').innerHTML=hard?'<strong>Esta semana queda así:</strong> lunes, descanso. Martes, la sesión del lunes. Miércoles, descanso. Jueves, técnica.':'Si la marcas, esta semana se adapta sola para que tus dedos descansen.';
   // textos
   put('proy',S.proy?' de '+S.proy:' a tu límite');
@@ -121,10 +167,10 @@ const render=()=>{
     const saved=w.lock[id]===true&&c.length>0;t.classList.toggle('ok',saved);t.classList.toggle('now',isNow);
     t.setAttribute('aria-label',l+(isNow?', hoy':'')+(saved?', guardado':''))});
   $('bar').style.width=tot?ok/tot*100+'%':0;$('prog').textContent=`${ok} de ${tot}`;$('prog').setAttribute('aria-label',`${ok} de ${tot} completados esta semana`);
-  const one=f&&wk(f).kg.lastre!=null&&n>1?load(f):null;
+  const b0=f&&n>1?plus(view,(1-n)*7):null,one=b0&&wk(b0).kg.lastre!=null?load(b0):null;
   KG.forEach(k=>{const v=kg(k),e=row[k].querySelector('.step');
     e.querySelector('output').textContent=v===null?(past()?'Sin apuntar':'Elige kg'):k==='face'?num(v)+' kg':v===0?'Sin lastre':num(v,1)+' kg';
-    e.querySelector('small').textContent=past()&&v===null?'':k==='lastre'?(one&&x?`Semana 1: ${num(one.t)} kg en total. ${past()?'Esta':'Ahora'}: ${num(x.t)} kg (${x.t===one.t?'igual':num((x.t/one.t-1)*100,1)+' %'}).`:v<0?'En negativo: kg que quitas con polea.':'Sube 1–2 kg si la última vez salieron limpios los 5.'):past()?'':'Sube 2,5 kg si en la última serie te quedaban 2–3 repeticiones.'})};
+    e.querySelector('small').textContent=past()&&v===null?'':k==='lastre'?(one&&x?`Inicio del bloque: ${num(one.t)} kg en total. ${past()?'Esta':'Ahora'}: ${num(x.t)} kg (${x.t===one.t?'igual':num((x.t/one.t-1)*100,1)+' %'}).`:v<0?'En negativo: kg que quitas con polea.':'Sube 1–2 kg si la última vez salieron limpios los 5.'):past()?'':'Sube 2,5 kg si en la última serie te quedaban 2–3 repeticiones.'})};
 
 // ---------- Guías ----------
 const ds=all('details'),sync=()=>{const o=ds.every(d=>d.open),t=o?'Cerrar todo':'Abrir todo',b=$('all');b.classList.toggle('on',o);b.setAttribute('aria-label',t);b.title=t};
@@ -133,8 +179,15 @@ $('all').onclick=()=>{const o=!ds.every(d=>d.open);ds.forEach(d=>d.open=o);sync(
 
 // ---------- Mis datos ----------
 const fill=()=>F.forEach(i=>{$(i).value=S[i]??'';if($(i).selectedIndex<0)$(i).value=''});
-const keep=()=>{S=Object.fromEntries(F.map(k=>[k,$(k).value]));set('datos',S);view=cur;remember();render();$('datos').close()};
-$('edit').onclick=()=>{fill();$('datos').showModal()};
+const guess=()=>{const h=estimate($('proy').value,$('obj').value);$('est').innerHTML=h;$('est').hidden=!h};
+$('proy').onchange=$('obj').onchange=guess;
+const keep=()=>{const was=S;S={...S,...Object.fromEntries(F.map(k=>[k,$(k).value]))};
+  if(S.proy&&S.obj&&!S.ini)S.ini=cur;
+  if(S.proy!==(was.proy||'')||S.proy&&S.ini&&!S.base)S.base=S.proy&&S.ini?rebase(was.base?cur:sunday(S.ini),.5):null;
+  else if(S.base&&was.ini&&S.ini&&S.base.d===sunday(was.ini))S.base={...S.base,d:sunday(S.ini)};
+  if(S.obj!==was.obj||S.proy!==was.proy)S.done=false;
+  save();view=cur;remember();render();$('datos').close()};
+$('edit').onclick=()=>{fill();guess();$('datos').showModal()};
 $('x').onclick=()=>$('datos').close();
 $('datos').onclick=e=>{if(e.target===$('datos'))$('datos').close()};
 $('form').onsubmit=e=>{e.preventDefault();keep()};

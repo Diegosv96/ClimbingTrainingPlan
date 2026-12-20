@@ -196,3 +196,15 @@ dialog input[type=date]::-webkit-date-and-time-value{text-align:left;margin:0}
 
 /* Más separación entre el día y las guías */
 #plan .head{margin-top:56px}
+
+/* Objetivo, avisos de grado y camino */
+#est{grid-column:1/-1;font-size:15px}
+#goal{display:grid;gap:10px;margin-bottom:16px;background:#ffd84d;color:#23200a}
+.acts{display:flex;flex-wrap:wrap;gap:8px}
+#goal .acts button{background:transparent;color:#23200a;border-color:#23200a80}
+#goal .acts .go{background:#23200a;color:#fff;border-color:#23200a}
+.way{list-style:none;padding:0!important}
+.way li{position:relative;padding-left:30px}
+.way li::before{content:"";position:absolute;left:4px;top:5px;width:14px;height:14px;border-radius:50%;border:2.5px solid var(--btn)}
+.way li:not(:last-child)::after{content:"";position:absolute;left:10px;top:22px;bottom:-11px;width:2px;background:var(--line)}
+.way .got::before{background:var(--btn)}
