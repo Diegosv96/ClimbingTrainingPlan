@@ -35,7 +35,8 @@ const hold='M-19 2C-20-12-6-17 6-14S21-4 18 6 4 16-6 14-18 12-19 2Z';
 $('tabs').innerHTML='<svg class="rope" viewBox="0 0 700 56" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40Q50 12 100 30T200 30 300 30 400 30 500 30 600 30 700 20" fill="none" stroke="#fff" stroke-width="3" vector-effect="non-scaling-stroke"/></svg>'+D.map(([id,l,c,k],i)=>`<button role="tab" id="t-${id}" aria-controls="${id}"><svg viewBox="-24 -24 48 48" aria-hidden="true"><g transform="rotate(${i*47})"><path d="${hold}" fill="#064a57" transform="translate(2 3)"/><path class="k" d="${hold}" fill="${k}"/><circle r="3.4" fill="#064a57"/></g></svg><span><b class="long">${l}</b><b class="short">${c}</b></span></button>`).join('');
 let sel;
 const pick=i=>{sel=i;D.forEach(([id],j)=>{const b=$('t-'+id);b.setAttribute('aria-selected',j===i);b.tabIndex=j===i?0:-1;$(id).hidden=j!==i})};
-const toTop=()=>{const y=document.querySelector('header').offsetHeight-(parseFloat(getComputedStyle(document.querySelector('nav')).top)||0);if(scrollY>y)scrollTo(0,y)};
+const daysY=()=>document.querySelector('header').offsetHeight-(parseFloat(getComputedStyle(document.querySelector('nav')).top)||0);
+const toTop=()=>{const y=daysY();if(scrollY>y)scrollTo(0,y)};
 $('tabs').onclick=e=>{const b=e.target.closest('button');if(b){pick(D.findIndex(d=>'t-'+d[0]===b.id));toTop()}};
 $('tabs').onkeydown=e=>{const m={ArrowRight:(sel+1)%7,ArrowLeft:(sel+6)%7,Home:0,End:6}[e.key];if(m!=null){e.preventDefault();pick(m);$('t-'+D[m][0]).focus()}};
 const go=id=>{const i=D.findIndex(d=>d[0]===id),d=$(id);if(i>=0){pick(i);toTop()}else if(d?.tagName==='DETAILS'){d.open=true;d.scrollIntoView()}};
@@ -142,7 +143,17 @@ $('yes').onclick=()=>{try{Object.keys(localStorage).filter(k=>k.startsWith('esca
   S={};W={};view=cur;fill();pick(new Date().getDay());render();$('datos').close();scrollTo(0,0)};
 
 pick(new Date().getDay());render();
+// En el móvil se abre con los días arriba. Sin datos guardados se deja ver Mis datos.
+const phone=matchMedia('(max-width:600px)');
+const head=()=>document.documentElement.style.setProperty('--head',daysY()+'px');
+head();addEventListener('resize',head);
 if(location.hash)go(location.hash.slice(1));
+else if(phone.matches&&F.some(k=>S[k])){
+  history.scrollRestoration='manual';
+  let free=true;['touchstart','wheel','keydown'].forEach(t=>addEventListener(t,()=>free=false,{once:true,passive:true}));
+  const land=()=>{if(free){head();scrollTo(0,daysY())}};
+  land();addEventListener('load',()=>{land();setTimeout(land,150)});
+}
 // si la app se queda abierta y cambia el día, se recarga
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&iso(new Date())!==today)location.reload()});
 

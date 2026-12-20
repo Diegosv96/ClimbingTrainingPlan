@@ -135,7 +135,7 @@ body::before{content:"";position:fixed;z-index:4;inset:0 0 auto;height:max(var(-
 body::after{content:"";position:fixed;z-index:-1;inset:0;background:var(--bg);pointer-events:none}
 header{padding-top:calc(14px + var(--top))}
 nav{top:max(var(--top),4px)}
-#timer{padding-bottom:max(12px,calc(var(--bottom) + 4px))}
+#timer{padding-bottom:max(4px,calc(var(--bottom) - 14px))}
 dialog{max-height:calc(100% - var(--top) - 24px)}
 #tip{display:none;margin-bottom:16px}
 @media(max-width:600px){
@@ -148,15 +148,12 @@ dialog{max-height:calc(100% - var(--top) - 24px)}
 /* Sin zoom al tocar varias veces */
 *{touch-action:manipulation}
 .step,.step *{user-select:none;-webkit-user-select:none}
-/* Más aire bajo la barra de estado: iOS difumina un poco por debajo de ella */
-:root{--strip:calc(var(--top) + 4px)}
-header{padding-top:calc(26px + var(--top))}
+:root{--strip:max(var(--top),4px)}
+header{padding-top:calc(8px + var(--top))}
 #timer{border-top:4px solid #075766}
-@media(display-mode:standalone){:root{--strip:calc(var(--top) + 14px)}}
 body::before{height:var(--strip)}
 nav{top:var(--strip)}
 html{scroll-padding-top:calc(88px + var(--strip))}
-@media(max-width:600px){
 /* Contador de kg pequeño, con zona de toque más grande que el botón */
 .step{gap:6px 4px;padding:0 0 8px 36px}
 .step button{position:relative;width:32px;height:32px;min-height:0;border-radius:8px;font-size:19px}
@@ -165,4 +162,8 @@ html{scroll-padding-top:calc(88px + var(--strip))}
 .step small{font-size:13px}
 .ex li:has(.step)>label{padding-bottom:5px}
 .ex li:not([data-kg=lastre]) .step small{display:none}
-}
+
+/* Móvil: se abre con los días arriba; Mis datos y semanas quedan justo encima.
+   La altura mínima permite ese desplazamiento también en los días cortos. */
+@media(max-width:600px){body{min-height:calc(100vh + var(--head,0px));min-height:calc(100dvh + var(--head,0px))}}
+html{overflow-anchor:none}
