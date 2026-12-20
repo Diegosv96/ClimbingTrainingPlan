@@ -187,7 +187,7 @@ const fill=()=>{F.forEach(i=>{$(i).value=i==='ini'&&S.free?'':S[i]??'';if($(i).s
 const guess=()=>{const h=estimate($('proy').value,$('obj').value);$('est').innerHTML=h;$('est').hidden=!h};
 $('proy').onchange=$('obj').onchange=guess;
 const valid=()=>{const a=G.indexOf($('proy').value),b=G.indexOf($('obj').value);return a>=0&&b>=a};
-const open=t=>{fill();tab(t||'plan');$('free').hidden=$('free-n').hidden=!!S.free;if(!dlg.open){$('help').open=false;dlg.showModal()}dlg.scrollTop=0};
+const open=t=>{fill();tab(t||'plan');if(!dlg.open){$('help').open=false;dlg.showModal()}dlg.scrollTop=0};
 // Guarda siempre los datos; mode: 'plan' = con objetivo, 'free' = sin límite ni objetivo, '' = sin tocar el plan
 const commit=mode=>{const was=S,v=k=>$(k).value;S={...S,...Object.fromEntries(DATA.map(k=>[k,v(k)]))};
   if(mode==='free')S={...S,free:true,proy:'',obj:'',base:null,done:false,ini:S.ini||cur};

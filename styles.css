@@ -220,3 +220,11 @@ dialog input[type=date]::-webkit-date-and-time-value{text-align:left;margin:0}
 details.help{display:block;border:0;padding:0 14px}
 .help summary{min-height:48px;padding:4px 0;font-size:16px}
 .why{display:grid;gap:8px;padding:2px 0 14px}
+
+/* Las dos pestañas comparten altura, para que los botones queden en el mismo sitio */
+.panes{display:grid}
+.panes>section{grid-area:1/1;align-content:start;grid-template-rows:auto}
+#p-plan,#p-mis{display:flex;flex-direction:column}
+.panes>section[hidden]{display:flex!important;visibility:hidden}
+.foot{margin-top:auto;display:grid;gap:12px}
+.notes{display:grid;gap:6px}
